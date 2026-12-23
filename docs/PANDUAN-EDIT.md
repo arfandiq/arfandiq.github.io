@@ -80,7 +80,7 @@ Edit `data/profile.json`. Semua skill dalam `skills` tetap tampil. Skill yang bu
 
 ## Tampilan
 
-Warna, huruf, dan corak ada di `assets/css/referensi.css` (Referensi visual arfandiqa 6.2, tema gelap). Tata letak halaman ada di `assets/css/style.css`. Animasinya CSS dan JavaScript biasa tanpa pustaka tambahan, dan mati sendiri untuk pengunjung yang memilih gerak minimal di perangkatnya. Setelah mengubah CSS atau JS, naikkan angka `?v=` di `index.html` supaya pengunjung lama tidak memakai versi simpanan.
+Warna, huruf, dan corak ada di `assets/css/referensi.css` (Referensi visual arfandiqa 6.4, tema gelap). Tata letak halaman ada di `assets/css/style.css`. Animasinya CSS dan JavaScript biasa tanpa pustaka tambahan, dan mati sendiri untuk pengunjung yang memilih gerak minimal di perangkatnya. Setelah mengubah CSS atau JS, naikkan angka `?v=` di `index.html` supaya pengunjung lama tidak memakai versi simpanan.
 
 ## Setelah mengedit
 
