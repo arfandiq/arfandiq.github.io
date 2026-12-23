@@ -19,31 +19,58 @@ window.CONTENT = {
         "Sensor fusion",
         "Raspberry Pi 5"
       ],
+      "by": "individual",
+      "byLabel": "Individual thesis project",
+      "role": "",
+      "featurePhotos": [
+        "01.jpeg",
+        "02.png"
+      ],
       "photos": [
         {
-          "src": "assets/photos/projects/rov-pemaloe/00.png",
-          "alt": "ROV PEMALOE - Underwater 2D Mapping and Position Estimation ROV",
-          "caption": ""
+          "name": "00.png",
+          "src": "assets/web/rov-pemaloe-00-196f033e-l.webp",
+          "thumb": "assets/web/rov-pemaloe-00-196f033e-s.webp",
+          "alt": "Render of ROV PEMALOE on a dark background",
+          "caption": "CAD model",
+          "type": "Render",
+          "ratio": 1.7778
         },
         {
-          "src": "assets/photos/projects/rov-pemaloe/01.jpeg",
-          "alt": "ROV PEMALOE - Underwater 2D Mapping and Position Estimation ROV",
-          "caption": ""
+          "name": "01.jpeg",
+          "src": "assets/web/rov-pemaloe-01-61042486-l.webp",
+          "thumb": "assets/web/rov-pemaloe-01-61042486-s.webp",
+          "alt": "ROV PEMALOE on a bench with its tether connected",
+          "caption": "The assembled ROV with its tether",
+          "type": "Photo",
+          "ratio": 1.7738
         },
         {
-          "src": "assets/photos/projects/rov-pemaloe/02.png",
-          "alt": "ROV PEMALOE - Underwater 2D Mapping and Position Estimation ROV",
-          "caption": ""
+          "name": "02.png",
+          "src": "assets/web/rov-pemaloe-02-4b4aac34-l.webp",
+          "thumb": "assets/web/rov-pemaloe-02-4b4aac34-s.webp",
+          "alt": "A hand holding the electronics tray of ROV PEMALOE",
+          "caption": "The electronics tray, outside its tube",
+          "type": "Photo",
+          "ratio": 1.0
         },
         {
-          "src": "assets/photos/projects/rov-pemaloe/03.jpg",
-          "alt": "ROV PEMALOE - Underwater 2D Mapping and Position Estimation ROV",
-          "caption": ""
+          "name": "03.jpg",
+          "src": "assets/web/rov-pemaloe-03-e34e11ed-l.webp",
+          "thumb": "assets/web/rov-pemaloe-03-e34e11ed-s.webp",
+          "alt": "The ROV PEMALOE operator interface on a laptop",
+          "caption": "The operator interface",
+          "type": "Photo",
+          "ratio": 1.7738
         },
         {
-          "src": "assets/photos/projects/rov-pemaloe/04.jpg",
-          "alt": "ROV PEMALOE - Underwater 2D Mapping and Position Estimation ROV",
-          "caption": ""
+          "name": "04.jpg",
+          "src": "assets/web/rov-pemaloe-04-0e8ec16e-l.webp",
+          "thumb": "assets/web/rov-pemaloe-04-0e8ec16e-s.webp",
+          "alt": "ROV PEMALOE beside a laptop during bench work",
+          "caption": "Bench work",
+          "type": "Photo",
+          "ratio": 1.7738
         }
       ]
     },
@@ -52,15 +79,19 @@ window.CONTENT = {
       "title": "Stock Price Forecasting in Emerging Markets: A Controlled Empirical Evaluation with Consistent Feature Representation",
       "date": "10/2025 - 12/2025",
       "category": "Machine learning",
-      "summary": "Machine Learning Theory final project exploring stock price forecasting in emerging markets.",
+      "summary": "Machine Learning Theory group project exploring stock price forecasting in emerging markets.",
       "paragraphs": [
-        "Final project for the Machine Learning Theory course focused on stock price forecasting in emerging markets. Conducted a controlled empirical evaluation using consistent feature representation, including data preprocessing, feature preparation, model experimentation, and quantitative performance comparison across forecasting approaches."
+        "Group project for the Machine Learning Theory course focused on stock price forecasting in emerging markets. The group conducted a controlled empirical evaluation using consistent feature representation, including data preprocessing, feature preparation, model experimentation, and quantitative performance comparison across forecasting approaches."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/stock-price-forecasting",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "course",
+      "byLabel": "Group course project",
+      "course": "Machine Learning Theory",
+      "role": "",
       "photos": []
     },
     {
@@ -77,16 +108,27 @@ window.CONTENT = {
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "team",
+      "byLabel": "Team project",
+      "role": "Team Captain",
       "photos": [
         {
-          "src": "assets/photos/projects/pure-it/00.jpg",
-          "alt": "PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/pure-it-00-753c8acd-l.webp",
+          "thumb": "assets/web/pure-it-00-753c8acd-s.webp",
+          "alt": "Render of the PURE-it hand rehabilitation prototype",
+          "caption": "",
+          "type": "Render",
+          "ratio": 1.777
         },
         {
-          "src": "assets/photos/projects/pure-it/01.png",
-          "alt": "PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology",
-          "caption": ""
+          "name": "01.png",
+          "src": "assets/web/pure-it-01-45cef956-l.webp",
+          "thumb": "assets/web/pure-it-01-45cef956-s.webp",
+          "alt": "The PURE-it prototype with its control box and two gloves",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.7778
         }
       ]
     },
@@ -97,7 +139,7 @@ window.CONTENT = {
       "category": "Underwater robotics",
       "summary": "Compact Kit for Introduction to Aquarobotics. An individual compact 3-DoF mini ROV project for introductory aquarobotics.",
       "paragraphs": [
-        "Individual underwater robotics project focused on developing a compact 3-DoF mini ROV as an introductory aquarobotics platform. Integrated BLDC thrusters, a 4-in-1 ESC, Arduino Nano-based control, and supporting electrical components. Responsible for mechanical design, fabrication planning, electrical integration, power routing, embedded programming, ESC and BLDC configuration, wiring, assembly, troubleshooting, and functional testing."
+        "Individual underwater robotics project focused on developing a compact 3-DoF mini ROV as an introductory robot for learning aquarobotics. Integrated BLDC thrusters, a 4-in-1 ESC, Arduino Nano-based control, and supporting electrical components. Responsible for mechanical design, fabrication planning, electrical integration, power routing, embedded programming, ESC and BLDC configuration, wiring, assembly, troubleshooting, and functional testing."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/ckia",
@@ -108,26 +150,50 @@ window.CONTENT = {
         "Arduino Nano",
         "BLDC"
       ],
+      "by": "individual",
+      "byLabel": "Individual project",
+      "role": "",
+      "featurePhotos": [
+        "00.jpg",
+        "01.png"
+      ],
+      "cover": "01.png",
       "photos": [
         {
-          "src": "assets/photos/projects/ckia/00.jpg",
-          "alt": "CKIA - Compact Kit for Introduction to Aquarobotics",
-          "caption": ""
+          "name": "01.png",
+          "src": "assets/web/ckia-01-fd991a8f-l.webp",
+          "thumb": "assets/web/ckia-01-fd991a8f-s.webp",
+          "alt": "Render of the CKIA mini ROV",
+          "caption": "CAD model",
+          "type": "Render",
+          "ratio": 1.8753
         },
         {
-          "src": "assets/photos/projects/ckia/01.png",
-          "alt": "CKIA - Compact Kit for Introduction to Aquarobotics",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/ckia-00-4bedc476-l.webp",
+          "thumb": "assets/web/ckia-00-4bedc476-s.webp",
+          "alt": "The finished CKIA mini ROV",
+          "caption": "The finished build",
+          "type": "Photo",
+          "ratio": 1.7738
         },
         {
-          "src": "assets/photos/projects/ckia/02.jpg",
-          "alt": "CKIA - Compact Kit for Introduction to Aquarobotics",
-          "caption": ""
+          "name": "02.jpg",
+          "src": "assets/web/ckia-02-d15e66b3-l.webp",
+          "thumb": "assets/web/ckia-02-d15e66b3-s.webp",
+          "alt": "The electronics inside the CKIA mini ROV",
+          "caption": "Inside the box",
+          "type": "Photo",
+          "ratio": 1.7738
         },
         {
-          "src": "assets/photos/projects/ckia/03.png",
-          "alt": "CKIA - Compact Kit for Introduction to Aquarobotics",
-          "caption": ""
+          "name": "03.png",
+          "src": "assets/web/ckia-03-ebc88079-l.webp",
+          "thumb": "assets/web/ckia-03-ebc88079-s.webp",
+          "alt": "Wiring schematic of the CKIA mini ROV",
+          "caption": "Wiring schematic",
+          "type": "Schematic",
+          "ratio": 1.4022
         }
       ]
     },
@@ -136,9 +202,9 @@ window.CONTENT = {
       "title": "Automatic VTuber Livestream Clipping Using Machine Learning - Case Study: Kaela Kovalskia",
       "date": "06/2025",
       "category": "Machine learning",
-      "summary": "An individual Cloud Computing final project for automatically identifying and clipping relevant livestream segments using machine learning.",
+      "summary": "An individual Cloud Computing project for automatically identifying and clipping relevant livestream segments using machine learning.",
       "paragraphs": [
-        "Individual final project for the Cloud Computing course focused on automatically identifying and clipping relevant segments from VTuber livestreams using machine learning. Developed a processing workflow integrating yt-dlp for media acquisition, Whisper for audio transcription, audio feature extraction, Random Forest and Support Vector Machine (SVM) for classification, and Streamlit for the interactive application."
+        "Individual project for the Cloud Computing course focused on automatically identifying and clipping relevant segments from VTuber livestreams using machine learning. Developed a processing workflow integrating yt-dlp for media acquisition, Whisper for audio transcription, audio feature extraction, Random Forest and Support Vector Machine (SVM) for classification, and Streamlit for the interactive application."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/automatic-vtuber-clipping",
@@ -149,6 +215,35 @@ window.CONTENT = {
         "Random Forest / SVM",
         "Streamlit"
       ],
+      "by": "individual",
+      "byLabel": "Individual course project",
+      "course": "Cloud Computing",
+      "role": "",
+      "pipelineCaption": "From a full livestream to the selected clips",
+      "pipeline": [
+        [
+          "yt-dlp",
+          "Media acquisition"
+        ],
+        [
+          "Whisper",
+          "Audio transcription"
+        ],
+        [
+          "Audio features",
+          "Feature extraction"
+        ],
+        [
+          "Random Forest and SVM",
+          "Classification"
+        ],
+        [
+          "Streamlit",
+          "Interactive application"
+        ]
+      ],
+      "name": "Automatic VTuber Livestream Clipping",
+      "subtitle": "Using Machine Learning, Case Study: Kaela Kovalskia",
       "photos": []
     },
     {
@@ -158,18 +253,25 @@ window.CONTENT = {
       "category": "Underwater robotics",
       "summary": "An evolution of MARVIC 2.0 for Singapore AUV Challenge 2025.",
       "paragraphs": [
-        "Developed an Autonomous Underwater Vehicle as an evolution of the MARVIC 2.0 platform for the Singapore AUV Challenge (SAUVC) 2025. Served as Team Leader and Senior Programming Support, contributing to programming development, computer vision, troubleshooting, and overall competition preparation. MARE VICTOR achieved 22nd place internationally at SAUVC 2025."
+        "The MARE VICTOR team developed an Autonomous Underwater Vehicle as an evolution of the MARVIC 2.0 robot for the Singapore AUV Challenge (SAUVC) 2025. Served as Team Leader and Senior Programming Support, contributing to programming development, computer vision, troubleshooting, and overall competition preparation. MARE VICTOR was a finalist and placed 21st internationally at SAUVC 2025."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/marvic-2-5",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "team",
+      "byLabel": "MARE VICTOR team",
+      "role": "Team Leader, Senior Programming Support",
       "photos": [
         {
-          "src": "assets/photos/projects/marvic-2-5/00.jpg",
-          "alt": "MARVIC 2.5 - Autonomous Underwater Vehicle for SAUVC 2025",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/marvic-2-5-00-52c07a0a-l.webp",
+          "thumb": "assets/web/marvic-2-5-00-52c07a0a-s.webp",
+          "alt": "MARVIC 2.5 on a display stand",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
         }
       ]
     },
@@ -178,20 +280,28 @@ window.CONTENT = {
       "title": "Mini AGV Robot",
       "date": "08/2024 - 12/2024",
       "category": "Embedded systems",
-      "summary": "Robotics Experiment II final project: autonomous line following and transporting an AGV trolley to a designated destination.",
+      "summary": "Robotics Experiment II group project: autonomous line following and transporting an AGV trolley to a designated destination.",
       "paragraphs": [
-        "Final project for the Robotics Experiment II course. Developed a mini Automated Guided Vehicle capable of autonomous line following and transporting an AGV trolley from the starting point to the designated destination. Served as Group Coordinator and contributed to system integration, programming, and testing."
+        "Group project for the Robotics Experiment II course. The group developed a mini Automated Guided Vehicle capable of autonomous line following and transporting an AGV trolley from the starting point to the designated destination. Served as Group Coordinator and contributed to system integration, programming, and testing."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/mini-agv",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "course",
+      "byLabel": "Group course project",
+      "course": "Robotics Experiment II",
+      "role": "Group Coordinator",
       "photos": [
         {
-          "src": "assets/photos/projects/mini-agv/00.jpg",
-          "alt": "Mini AGV Robot",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/mini-agv-00-43bc04af-l.webp",
+          "thumb": "assets/web/mini-agv-00-43bc04af-s.webp",
+          "alt": "Mini AGV robot with exposed electronics",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
         }
       ]
     },
@@ -200,15 +310,19 @@ window.CONTENT = {
       "title": "Motorcycle Tubeless Tire Condition Monitoring Using Computer Vision",
       "date": "08/2024 - 12/2024",
       "category": "Machine learning",
-      "summary": "Computer Vision team final project for image-based tire condition monitoring and texture analysis.",
+      "summary": "Computer Vision group project for image-based tire condition monitoring and texture analysis.",
       "paragraphs": [
-        "Team final project for the Computer Vision course focused on developing an image-based system for monitoring motorcycle tubeless tire conditions using computer vision and texture analysis. Contributed to dataset collection and implemented Gray-Level Co-occurrence Matrix (GLCM) feature extraction for image-based tire condition analysis."
+        "Group project for the Computer Vision course focused on developing an image-based system for monitoring motorcycle tubeless tire conditions using computer vision and texture analysis. Contributed to dataset collection and implemented Gray-Level Co-occurrence Matrix (GLCM) feature extraction for image-based tire condition analysis."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/tire-condition-monitoring",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "course",
+      "byLabel": "Group course project",
+      "course": "Computer Vision",
+      "role": "Dataset collection, GLCM feature extraction",
       "photos": []
     },
     {
@@ -225,11 +339,18 @@ window.CONTENT = {
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "team",
+      "byLabel": "Team project",
+      "role": "Team Leader",
       "photos": [
         {
-          "src": "assets/photos/projects/mobiv/00.jpg",
-          "alt": "MOBIV: Portable CD4 Monitoring System for HIV Patients Based on Microfluidic Optical Biosensor Integrated with Internet of Things (IoT)",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/mobiv-00-e69a2c17-l.webp",
+          "thumb": "assets/web/mobiv-00-e69a2c17-s.webp",
+          "alt": "MOBIV title slide with the device",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 2.2222
         }
       ]
     },
@@ -240,18 +361,25 @@ window.CONTENT = {
       "category": "Underwater robotics",
       "summary": "An AUV developed for the Indonesian Underwater Robot Contest 2024.",
       "paragraphs": [
-        "Developed an Autonomous Underwater Vehicle for the 2024 Indonesian Underwater Robot Contest (KRBAI). Served as Team Captain and Programmer, coordinating multidisciplinary development and competition preparation. Contributed to AI-based underwater object detection, including annotation and training of more than 5,000 underwater images, programming, and system integration. MARE VICTOR advanced to the national stage and achieved 9th place nationally at KRBAI 2024."
+        "The MARE VICTOR team developed an Autonomous Underwater Vehicle for the 2024 Indonesian Underwater Robot Contest (KRBAI). Served as Team Captain and Programmer, coordinating multidisciplinary development and competition preparation. Contributed to AI-based underwater object detection, including annotation and training of more than 5,000 underwater images, programming, and system integration. MARE VICTOR advanced to the national stage and achieved 9th place nationally at KRBAI 2024."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/marvic-2-0",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "team",
+      "byLabel": "MARE VICTOR team",
+      "role": "Team Captain, Programmer",
       "photos": [
         {
-          "src": "assets/photos/projects/marvic-2-0/00.jpg",
-          "alt": "MARVIC 2.0 - Autonomous Underwater Vehicle for KRBAI 2024",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/marvic-2-0-00-eb33c6a6-l.webp",
+          "thumb": "assets/web/marvic-2-0-00-eb33c6a6-s.webp",
+          "alt": "MARVIC 2.0 on a wooden table",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.5006
         }
       ]
     },
@@ -260,36 +388,48 @@ window.CONTENT = {
       "title": "IoT Si-Tera (Sistem Tsunami Terintegrasi)",
       "date": "06/2024",
       "category": "Embedded systems",
-      "summary": "Internet of Things team final project for integrated tsunami monitoring.",
+      "summary": "Internet of Things group project for integrated tsunami monitoring.",
       "paragraphs": [
-        "Team final project for the Internet of Things course focused on developing an integrated IoT-based tsunami monitoring system. Contributed to programming and integrating the water-level sensing subsystem to monitor changes in water conditions and support the system's IoT-based monitoring functionality."
+        "Group project for the Internet of Things course focused on developing an integrated IoT-based tsunami monitoring system. Contributed to programming and integrating the water-level sensing subsystem to monitor changes in water conditions and support the system's IoT-based monitoring functionality."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/iot-si-tera",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "course",
+      "byLabel": "Group course project",
+      "course": "Internet of Things",
+      "role": "Water-level sensing",
       "photos": []
     },
     {
       "id": "line",
-      "title": "LINE FOLLOWER ROBOT",
+      "title": "Line Follower Robot",
       "date": "02/2024 - 06/2024",
       "category": "Embedded systems",
-      "summary": "Robotics Experiment I final project developing an autonomous line follower mobile robot.",
+      "summary": "Robotics Experiment I group project developing an autonomous line follower mobile robot.",
       "paragraphs": [
-        "Final project for the Robotics Experiment I course. Developed a line follower mobile robot and served as Group Coordinator. Contributed to robot assembly, sensor integration, programming, and autonomous line-following functionality."
+        "Group project for the Robotics Experiment I course. The group developed a line follower mobile robot. Served as Group Coordinator. Contributed to robot assembly, sensor integration, programming, and autonomous line-following functionality."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/line-follower",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "course",
+      "byLabel": "Group course project",
+      "course": "Robotics Experiment I",
+      "role": "Group Coordinator",
       "photos": [
         {
-          "src": "assets/photos/projects/line-follower/00.jpg",
-          "alt": "LINE FOLLOWER ROBOT",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/line-follower-00-8600038d-l.webp",
+          "thumb": "assets/web/line-follower-00-8600038d-s.webp",
+          "alt": "Line follower robot on a lab table",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.7738
         }
       ]
     },
@@ -298,20 +438,27 @@ window.CONTENT = {
       "title": "MARVIC 1.0 - ROV Prototype",
       "date": "12/2023 - 03/2024",
       "category": "Underwater robotics",
-      "summary": "The foundational MARE VICTOR ROV platform for underwater robotics and preparation toward KRBAI 2024.",
+      "summary": "MARE VICTOR's foundational ROV for underwater robotics and preparation toward KRBAI 2024.",
       "paragraphs": [
-        "Led the development of an early Remotely Operated Vehicle (ROV) prototype as MARE VICTOR's foundational platform for underwater robotics development and preparation toward KRBAI 2024. Served as Team Captain and coordinated prototype planning, technical development, system integration, and testing of the underwater robotic system."
+        "Led the MARE VICTOR team in developing an early Remotely Operated Vehicle (ROV) prototype, the team's foundational robot for underwater robotics development and preparation toward KRBAI 2024. Served as Team Captain and coordinated prototype planning, technical development, system integration, and testing of the underwater robotic system."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/marvic-1-0",
       "featured": false,
       "featuredOrder": 0,
       "tags": [],
+      "by": "team",
+      "byLabel": "MARE VICTOR team",
+      "role": "Team Captain",
       "photos": [
         {
-          "src": "assets/photos/projects/marvic-1-0/00.jpg",
-          "alt": "MARVIC 1.0 - ROV Prototype",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/marvic-1-0-00-c4ebe567-l.webp",
+          "thumb": "assets/web/marvic-1-0-00-c4ebe567-s.webp",
+          "alt": "MARVIC 1.0, an early ROV with a pipe frame",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 0.75
         }
       ]
     }
@@ -333,16 +480,25 @@ window.CONTENT = {
       ],
       "location": "Surabaya",
       "photoFolder": "assets/photos/work/sekolah-robot-indonesia",
+      "cover": "ngajar2.jpeg",
       "photos": [
         {
-          "src": "assets/photos/work/sekolah-robot-indonesia/00-cover.jpg.jpeg",
-          "alt": "Robotics & ROV Instructor",
-          "caption": ""
+          "name": "ngajar2.jpeg",
+          "src": "assets/web/sekolah-robot-indonesia-ngajar2-7c91fa25-l.webp",
+          "thumb": "assets/web/sekolah-robot-indonesia-ngajar2-7c91fa25-s.webp",
+          "alt": "Students gathered around a water tank to test a robot",
+          "caption": "Teaching with Sekolah Robot Indonesia",
+          "type": "Photo",
+          "ratio": 1.7778
         },
         {
-          "src": "assets/photos/work/sekolah-robot-indonesia/ngajar2.jpeg",
-          "alt": "Robotics & ROV Instructor",
-          "caption": ""
+          "name": "00-cover.jpg.jpeg",
+          "src": "assets/web/sekolah-robot-indonesia-00-cover-jpg-7ed23b6a-l.webp",
+          "thumb": "assets/web/sekolah-robot-indonesia-00-cover-jpg-7ed23b6a-s.webp",
+          "alt": "Robotics class with students at their desks",
+          "caption": "Robotics class",
+          "type": "Photo",
+          "ratio": 1.3333
         }
       ]
     },
@@ -388,7 +544,7 @@ window.CONTENT = {
       "title": "Senior Support",
       "org": "MARE VICTOR",
       "date": "11/2024 - 02/2026",
-      "summary": "Led the SAUVC 2025 team and supported programming, autonomous robotics, computer vision, technical decisions, and troubleshooting. Supported administration, correspondence, and competition preparation. Achieved 22nd place internationally. MARE VICTOR is KOMBO UNAIR’s underwater robotics research team.",
+      "summary": "Led the SAUVC 2025 team and supported programming, autonomous robotics, computer vision, technical decisions, and troubleshooting. Supported administration, correspondence, and competition preparation. The team placed 21st internationally. MARE VICTOR is KOMBO UNAIR’s underwater robotics research team.",
       "paragraphs": [
         "MARE VICTOR is KOMBO UNAIR’s underwater robotics research team focused on the development of ROV and AUV systems for national and international competitions."
       ],
@@ -397,7 +553,7 @@ window.CONTENT = {
         "Provided senior support to the programming division, particularly in system development, autonomous robotics, and computer vision.",
         "Supported technical decision-making and troubleshooting across programming and system integration activities.",
         "Assisted with non-technical team operations, including administration, correspondence, and competition preparation.",
-        "Achieved 22nd place internationally at SAUVC 2025."
+        "The team was a finalist and placed 21st internationally at SAUVC 2025."
       ],
       "location": "Surabaya",
       "photoFolder": "assets/photos/organization/mare-victor-senior-support",
@@ -508,7 +664,7 @@ window.CONTENT = {
     },
     {
       "id": "garuda",
-      "title": "PKM Divison Staff",
+      "title": "PKM Division Staff",
       "org": "Garuda Sakti Universitas Airlangga",
       "date": "02/2023 - 12/2024",
       "summary": "Supported PKM implementation and coordination, KIM Universitas Airlangga as an internal PKM selection process, training and preparation for PIMNAS, and administrative programs for student research, innovation, and academic competitions.",
@@ -534,69 +690,49 @@ window.CONTENT = {
       "date": "09/2025",
       "summary": "PURE-it: Carpal Tunnel Syndrome detection and rehabilitation. Team Captain; mechanical development, programming, sensing, and detection and rehabilitation prototype integration.",
       "paragraphs": [
-        "Received a Gold Medal for PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology, a healthcare technology prototype for Carpal Tunnel Syndrome detection and rehabilitation. Served as Team Captain and contributed to mechanical development, programming, sensing integration, and the development of the prototype’s detection and rehabilitation systems."
+        "The PURE-it team received a Gold Medal for PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology, a healthcare prototype for Carpal Tunnel Syndrome detection and rehabilitation."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/awards/wice-2025-gold",
-      "photos": [
-        {
-          "src": "assets/photos/awards/wice-2025-gold/00.jpg",
-          "alt": "Gold Medalist - World Invention Competition and Exhibition (WICE)",
-          "caption": ""
-        },
-        {
-          "src": "assets/photos/awards/wice-2025-gold/01.jpg",
-          "alt": "Gold Medalist - World Invention Competition and Exhibition (WICE)",
-          "caption": ""
-        },
-        {
-          "src": "assets/photos/awards/wice-2025-gold/02.png",
-          "alt": "Gold Medalist - World Invention Competition and Exhibition (WICE)",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "id": "sauvc",
-      "title": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-      "org": "IEEE Oceanic Engineering Society (OES) Singapore Chapter",
-      "date": "03/2025",
-      "summary": "MARE VICTOR. Team Leader and Senior Programming Support; AUV programming, autonomous navigation, computer vision, integration, troubleshooting, and competition preparation.",
-      "paragraphs": [
-        "Achieved 22st place internationally with MARE VICTOR at the Singapore AUV Challenge 2025. Served as Team Leader and Senior Support Programming, contributing to AUV programming, autonomous navigation, computer vision, system integration, technical troubleshooting, and overall competition preparation."
+      "result": "Gold",
+      "heading": "Gold Medal",
+      "event": "World Invention Competition and Exhibition (WICE)",
+      "by": "team",
+      "byLabel": "PURE-it team",
+      "role": "Team Captain",
+      "work": [
+        "Mechanical development",
+        "Programming",
+        "Sensing integration",
+        "Detection and rehabilitation systems"
       ],
-      "bullets": [],
-      "photoFolder": "assets/photos/awards/sauvc-2025-finalist",
       "photos": [
         {
-          "src": "assets/photos/awards/sauvc-2025-finalist/00.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/wice-2025-gold-00-3105a9a8-l.webp",
+          "thumb": "assets/web/wice-2025-gold-00-3105a9a8-s.webp",
+          "alt": "On stage at the WICE 2025 award ceremony",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
         },
         {
-          "src": "assets/photos/awards/sauvc-2025-finalist/01.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
+          "name": "01.jpg",
+          "src": "assets/web/wice-2025-gold-01-753c8acd-l.webp",
+          "thumb": "assets/web/wice-2025-gold-01-753c8acd-s.webp",
+          "alt": "Render of the PURE-it prototype",
+          "caption": "",
+          "type": "Render",
+          "ratio": 1.777
         },
         {
-          "src": "assets/photos/awards/sauvc-2025-finalist/02.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
-        },
-        {
-          "src": "assets/photos/awards/sauvc-2025-finalist/03.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
-        },
-        {
-          "src": "assets/photos/awards/sauvc-2025-finalist/04.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
-        },
-        {
-          "src": "assets/photos/awards/sauvc-2025-finalist/06.jpg",
-          "alt": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-          "caption": ""
+          "name": "02.png",
+          "src": "assets/web/wice-2025-gold-02-45cef956-l.webp",
+          "thumb": "assets/web/wice-2025-gold-02-45cef956-s.webp",
+          "alt": "The PURE-it prototype with its control box and two gloves",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.7778
         }
       ]
     },
@@ -607,30 +743,148 @@ window.CONTENT = {
       "date": "10/2024",
       "summary": "MOBIV, PKM-KC 2 category. Team Leader from the funding stage through PIMNAS; electrical systems, AI-based CD4 estimation, and project presentation.",
       "paragraphs": [
-        "Led the development of MOBIV: Portable CD4 Monitoring System for HIV Patients Based on Microfluidic Optical Biosensor Integrated with Internet of Things (IoT), from the PKM-KC 2024 funding stage through PIMNAS 37. Served as Team Leader and contributed to the electrical system and AI-based CD4 estimation. Presented the project in the PKM-KC 2 category and received a Bronze Medal in the Presentation Category."
+        "The MOBIV team received a Bronze Medal in the Presentation Category. MOBIV is a portable CD4 monitoring system for HIV patients, based on a microfluidic optical biosensor integrated with IoT."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/awards/pimnas-37-bronze",
+      "result": "Bronze",
+      "heading": "Bronze Medal",
+      "event": "PIMNAS 37, PKM-KC 2 Presentation Category",
+      "by": "team",
+      "byLabel": "MOBIV team",
+      "role": "Team Leader",
+      "work": [
+        "Electrical system",
+        "AI-based CD4 estimation",
+        "Project presentation"
+      ],
       "photos": [
         {
-          "src": "assets/photos/awards/pimnas-37-bronze/00.jpg",
-          "alt": "Bronze Medalist - PIMNAS 37, PKM-KC 2 Presentation Category",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/pimnas-37-bronze-00-03111fc0-l.webp",
+          "thumb": "assets/web/pimnas-37-bronze-00-03111fc0-s.webp",
+          "alt": "The MOBIV team with their medals at PIMNAS 37",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
         },
         {
-          "src": "assets/photos/awards/pimnas-37-bronze/01.JPG",
-          "alt": "Bronze Medalist - PIMNAS 37, PKM-KC 2 Presentation Category",
-          "caption": ""
+          "name": "01.JPG",
+          "src": "assets/web/pimnas-37-bronze-01-15a79f86-l.webp",
+          "thumb": "assets/web/pimnas-37-bronze-01-15a79f86-s.webp",
+          "alt": "The MOBIV team at their exhibition booth",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
         },
         {
-          "src": "assets/photos/awards/pimnas-37-bronze/02.jpg",
-          "alt": "Bronze Medalist - PIMNAS 37, PKM-KC 2 Presentation Category",
-          "caption": ""
+          "name": "02.jpg",
+          "src": "assets/web/pimnas-37-bronze-02-00f82abf-l.webp",
+          "thumb": "assets/web/pimnas-37-bronze-02-00f82abf-s.webp",
+          "alt": "The stage screen announcing the MOBIV bronze medal",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 0.75
         },
         {
-          "src": "assets/photos/awards/pimnas-37-bronze/03.png",
-          "alt": "Bronze Medalist - PIMNAS 37, PKM-KC 2 Presentation Category",
-          "caption": ""
+          "name": "03.png",
+          "src": "assets/web/pimnas-37-bronze-03-86590323-l.webp",
+          "thumb": "assets/web/pimnas-37-bronze-03-86590323-s.webp",
+          "alt": "The MOBIV device",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.7778
+        }
+      ]
+    },
+    {
+      "id": "sauvc",
+      "title": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
+      "org": "IEEE Oceanic Engineering Society (OES) Singapore Chapter",
+      "date": "03/2025",
+      "summary": "MARE VICTOR. Team Leader and Senior Programming Support; AUV programming, autonomous navigation, computer vision, integration, troubleshooting, and competition preparation.",
+      "paragraphs": [
+        "MARE VICTOR was a finalist and placed 21st internationally with MARVIC 2.5, an Autonomous Underwater Vehicle developed from the MARVIC 2.0 robot."
+      ],
+      "bullets": [],
+      "photoFolder": "assets/photos/awards/sauvc-2025-finalist",
+      "result": "21st",
+      "heading": "Finalist, 21st place",
+      "event": "Finalist, Singapore AUV Challenge (SAUVC) 2025",
+      "by": "team",
+      "byLabel": "MARE VICTOR team",
+      "role": "Team Leader, Senior Programming Support",
+      "work": [
+        "AUV programming",
+        "Autonomous navigation",
+        "Computer vision",
+        "System integration",
+        "Troubleshooting",
+        "Competition preparation"
+      ],
+      "photos": [
+        {
+          "name": "00.jpg",
+          "src": "assets/web/sauvc-2025-finalist-00-392cf84a-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-00-392cf84a-s.webp",
+          "alt": "The MARE VICTOR team with MARVIC 2.5 at SAUVC 2025",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
+        },
+        {
+          "name": "01.jpg",
+          "src": "assets/web/sauvc-2025-finalist-01-f7d79181-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-01-f7d79181-s.webp",
+          "alt": "Team members stacking hands over MARVIC 2.5",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
+        },
+        {
+          "name": "02.jpg",
+          "src": "assets/web/sauvc-2025-finalist-02-0fd9a2ab-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-02-0fd9a2ab-s.webp",
+          "alt": "The MARE VICTOR team in a hall with MARVIC 2.5",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
+        },
+        {
+          "name": "03.jpg",
+          "src": "assets/web/sauvc-2025-finalist-03-52c07a0a-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-03-52c07a0a-s.webp",
+          "alt": "MARVIC 2.5 on a display stand",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
+        },
+        {
+          "name": "04.jpg",
+          "src": "assets/web/sauvc-2025-finalist-04-255f7ec9-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-04-255f7ec9-s.webp",
+          "alt": "MARVIC 2.5 in the water",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
+        },
+        {
+          "name": "05.jpg",
+          "src": "assets/web/sauvc-2025-finalist-05-3af8eb70-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-05-3af8eb70-s.webp",
+          "alt": "Group photo on stage under the SAUVC screen",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
+        },
+        {
+          "name": "06.jpg",
+          "src": "assets/web/sauvc-2025-finalist-06-97a0aff8-l.webp",
+          "thumb": "assets/web/sauvc-2025-finalist-06-97a0aff8-s.webp",
+          "alt": "Team selfie in the SAUVC hall",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 0.75
         }
       ]
     },
@@ -641,35 +895,69 @@ window.CONTENT = {
       "date": "07/2024",
       "summary": "MARE VICTOR. Team Captain and Programmer; AUV navigation through obstacles and gates, computer vision, programming, system integration, and competition preparation.",
       "paragraphs": [
-        "Achieved 9th place nationally with MARE VICTOR in the Indonesian Underwater Robot Contest. Served as Team Captain and Programmer, coordinating the development of an Autonomous Underwater Vehicle (AUV) capable of autonomous navigation through obstacles and multiple gates. Contributed to computer vision, programming, system integration, and competition preparation."
+        "MARE VICTOR was a national finalist and placed 9th with an Autonomous Underwater Vehicle developed to navigate obstacles and multiple gates on its own."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/awards/krbai-2024-finalist",
+      "result": "9th",
+      "heading": "Finalist, 9th place",
+      "event": "Finalist, Kontes Robot Bawah Air Indonesia (KRBAI) 2024",
+      "by": "team",
+      "byLabel": "MARE VICTOR team",
+      "role": "Team Captain, Programmer",
+      "work": [
+        "Team and development coordination",
+        "Computer vision",
+        "Programming",
+        "System integration",
+        "Competition preparation"
+      ],
+      "cover": "01.jpg",
       "photos": [
         {
-          "src": "assets/photos/awards/krbai-2024-finalist/00.jpg",
-          "alt": "Finalist - Kontes Robot Bawah Air Indonesia (KRBAI)",
-          "caption": ""
+          "name": "01.jpg",
+          "src": "assets/web/krbai-2024-finalist-01-aa44f935-l.webp",
+          "thumb": "assets/web/krbai-2024-finalist-01-aa44f935-s.webp",
+          "alt": "The MARE VICTOR team at Kontes Robot Indonesia Nasional 2024",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.781
         },
         {
-          "src": "assets/photos/awards/krbai-2024-finalist/01.jpg",
-          "alt": "Finalist - Kontes Robot Bawah Air Indonesia (KRBAI)",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/krbai-2024-finalist-00-75f60d44-l.webp",
+          "thumb": "assets/web/krbai-2024-finalist-00-75f60d44-s.webp",
+          "alt": "Preparing MARVIC 2.0 by the pool",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
         },
         {
-          "src": "assets/photos/awards/krbai-2024-finalist/02.jpg",
-          "alt": "Finalist - Kontes Robot Bawah Air Indonesia (KRBAI)",
-          "caption": ""
+          "name": "02.jpg",
+          "src": "assets/web/krbai-2024-finalist-02-eb33c6a6-l.webp",
+          "thumb": "assets/web/krbai-2024-finalist-02-eb33c6a6-s.webp",
+          "alt": "MARVIC 2.0 on a wooden table",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.5006
         },
         {
-          "src": "assets/photos/awards/krbai-2024-finalist/03.jpg",
-          "alt": "Finalist - Kontes Robot Bawah Air Indonesia (KRBAI)",
-          "caption": ""
+          "name": "03.jpg",
+          "src": "assets/web/krbai-2024-finalist-03-2c0ec090-l.webp",
+          "thumb": "assets/web/krbai-2024-finalist-03-2c0ec090-s.webp",
+          "alt": "The team presenting MARVIC 2.0 to visitors",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.4995
         },
         {
-          "src": "assets/photos/awards/krbai-2024-finalist/04.jpg",
-          "alt": "Finalist - Kontes Robot Bawah Air Indonesia (KRBAI)",
-          "caption": ""
+          "name": "04.jpg",
+          "src": "assets/web/krbai-2024-finalist-04-a033371e-l.webp",
+          "thumb": "assets/web/krbai-2024-finalist-04-a033371e-s.webp",
+          "alt": "Four team members under the KRBAI banner by the pool",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 0.75
         }
       ]
     },
@@ -680,25 +968,46 @@ window.CONTENT = {
       "date": "03/2024",
       "summary": "MOBIV microfluidic optical biosensor with IoT and AI. Team Leader coordinating electrical development, programming, and prototype integration.",
       "paragraphs": [
-        "Received funding through the Program Kreativitas Mahasiswa – Karsa Cipta (PKM-KC) for the development of MOBIV, a portable CD4 monitoring system integrating a microfluidic optical biosensor, IoT, and artificial intelligence. Served as Team Leader and coordinated the project’s technical development across electrical, programming, and prototype integration activities."
+        "The MOBIV team received funding through the Program Kreativitas Mahasiswa, Karsa Cipta (PKM-KC) to develop MOBIV, a portable CD4 monitoring system that combines a microfluidic optical biosensor, IoT, and artificial intelligence."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/awards/pkm-kc-2024-funding",
+      "result": "Funded",
+      "heading": "Funding awardee",
+      "event": "PKM-KC Pendanaan 2024",
+      "by": "team",
+      "byLabel": "MOBIV team",
+      "role": "Team Leader",
+      "work": [
+        "Coordination of the electrical, programming, and prototype integration work"
+      ],
       "photos": [
         {
-          "src": "assets/photos/awards/pkm-kc-2024-funding/00.jpg",
-          "alt": "Awardee - PKM-KC Pendanaan 2024",
-          "caption": ""
+          "name": "00.jpg",
+          "src": "assets/web/pkm-kc-2024-funding-00-b6c6623b-l.webp",
+          "thumb": "assets/web/pkm-kc-2024-funding-00-b6c6623b-s.webp",
+          "alt": "Title slide showing the five MOBIV team members and their supervisor",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 2.2222
         },
         {
-          "src": "assets/photos/awards/pkm-kc-2024-funding/01.jpg",
-          "alt": "Awardee - PKM-KC Pendanaan 2024",
-          "caption": ""
+          "name": "01.jpg",
+          "src": "assets/web/pkm-kc-2024-funding-01-e69a2c17-l.webp",
+          "thumb": "assets/web/pkm-kc-2024-funding-01-e69a2c17-s.webp",
+          "alt": "MOBIV title slide with the device",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 2.2222
         },
         {
-          "src": "assets/photos/awards/pkm-kc-2024-funding/02.jpg",
-          "alt": "Awardee - PKM-KC Pendanaan 2024",
-          "caption": ""
+          "name": "02.jpg",
+          "src": "assets/web/pkm-kc-2024-funding-02-ccc32b21-l.webp",
+          "thumb": "assets/web/pkm-kc-2024-funding-02-ccc32b21-s.webp",
+          "alt": "A meeting in an office",
+          "caption": "",
+          "type": "Photo",
+          "ratio": 1.3333
         }
       ]
     }
@@ -772,8 +1081,155 @@ window.CONTENT = {
       "beneath the",
       "surface."
     ],
-    "introduction": "I’m Arfandi Qurrata’ain. I build underwater robots and intelligent systems, connecting mechanical design, electronics, and code.",
-    "summary": "Final-year Robotics and Artificial Intelligence Engineering student at Universitas Airlangga with hands-on experience in underwater robotics, autonomous systems, embedded systems, and artificial intelligence. Experienced in developing ROV and AUV platforms, integrating mechanical, electrical, and software systems, and implementing ROS-based robotics applications. Demonstrated leadership in multidisciplinary robotics teams, research projects, and national and international competitions. Currently conducting undergraduate thesis on implementing optical flow sensor, depth sensor, and IMU integration on an underwater ROV for two-dimensional mapping.",
+    "introduction": "I’m Arfandi Qurrata’ain, and I build robots that work underwater. I design the frame, solder the electronics, write the code, then put it all in the water to see what breaks. Some robots I build on my own, others with a team. When I’m not building one, I’m usually teaching students to build theirs.",
+    "currentWork": {
+      "label": "Current exploration:",
+      "text": "finding position without GPS. Underwater mapping with ROV PEMALOE.",
+      "specs": [
+        [
+          "Computer",
+          "Raspberry Pi 5"
+        ],
+        [
+          "Controller",
+          "Pixhawk"
+        ],
+        [
+          "Software",
+          "ROS 2"
+        ],
+        [
+          "Optical flow",
+          "PMW3901"
+        ]
+      ]
+    },
+    "summary": [
+      "I’m a final-year Robotics and Artificial Intelligence Engineering student at Universitas Airlangga. Underwater robots are what I work on most, and I have also built healthcare prototypes, ground robots, IoT systems, and machine learning and computer vision projects.",
+      "Since 2023 I have led robotics teams to national and international competitions, taught robotics and electronics to school students, and run student programs on campus. For my undergraduate thesis, I’m combining an optical flow sensor, a depth sensor, and an IMU on an underwater ROV so it can map in two dimensions."
+    ],
+    "range": [
+      {
+        "title": "Underwater robotics",
+        "text": "Two ROVs built on my own, where I handle the mechanical design, electronics, programming, and testing, and three underwater robots built with the MARE VICTOR team.",
+        "entries": [
+          [
+            "pemaloe",
+            "ROV PEMALOE"
+          ],
+          [
+            "ckia",
+            "CKIA"
+          ],
+          [
+            "marvic25",
+            "MARVIC 2.5"
+          ],
+          [
+            "marvic20",
+            "MARVIC 2.0"
+          ],
+          [
+            "marvic10",
+            "MARVIC 1.0"
+          ]
+        ]
+      },
+      {
+        "title": "Ground robots and IoT",
+        "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three are group projects from my courses.",
+        "entries": [
+          [
+            "agv",
+            "Mini AGV"
+          ],
+          [
+            "line",
+            "Line Follower"
+          ],
+          [
+            "sitera",
+            "IoT Si-Tera"
+          ]
+        ]
+      },
+      {
+        "title": "AI and computer vision",
+        "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The clipping project is my own, the others were done in a team.",
+        "entries": [
+          [
+            "marvic20",
+            "MARVIC 2.0"
+          ],
+          [
+            "tire",
+            "Tire monitoring"
+          ],
+          [
+            "clipping",
+            "Livestream clipping"
+          ],
+          [
+            "stock",
+            "Stock forecasting"
+          ]
+        ]
+      },
+      {
+        "title": "Healthcare technology",
+        "text": "A prototype that detects and rehabilitates Carpal Tunnel Syndrome, and a portable CD4 monitor for HIV patients. Both were built with a team, and both won a medal.",
+        "entries": [
+          [
+            "pure",
+            "PURE-it"
+          ],
+          [
+            "mobiv",
+            "MOBIV"
+          ]
+        ]
+      },
+      {
+        "title": "Teaching",
+        "text": "Robotics, electronics, and ROV classes for school students since 2023, from reading components and soldering to programming and testing their own robots.",
+        "entries": [
+          [
+            "sri",
+            "Sekolah Robot Indonesia"
+          ],
+          [
+            "freelance",
+            "Freelance instructor"
+          ]
+        ]
+      },
+      {
+        "title": "Leading teams and programs",
+        "text": "Led the teams that competed at KRBAI, SAUVC, PIMNAS, and WICE, headed a student research department with seven programs, and oversaw a robot competition with 28 teams.",
+        "entries": [
+          [
+            "leader",
+            "MARE VICTOR"
+          ],
+          [
+            "himatera",
+            "HIMATERA UNAIR"
+          ],
+          [
+            "airo",
+            "AIROFEST"
+          ]
+        ]
+      }
+    ],
+    "focus": [
+      "Underwater robotics",
+      "robotics",
+      "embedded systems",
+      "applied AI",
+      "computer vision",
+      "IoT"
+    ],
     "skills": [
       "Robot Operating System 1 (ROS 1)",
       "Robot Operating System 2 (ROS 2)",
@@ -802,6 +1258,8 @@ window.CONTENT = {
       "QGroundControl",
       "MissionPlanner"
     ],
+    "portrait": "assets/images/potret.webp",
+    "portraitAlt": "Arfandi Qurrata’ain in a blue jacket, pointing at the camera",
     "profilePhotoFolder": "assets/photos/profile",
     "designPhotoFolder": "assets/photos/hero-design",
     "quote": {
@@ -810,11 +1268,11 @@ window.CONTENT = {
     },
     "quotes": [
       {
-        "text": "Take care! Don't get sick :( Stay alive! Live longer! Sleep properly! Eat healthy! Don't work too hard! You're amazing! Thanks. Yee-Haw!",
+        "text": "We will never be a perfect human being. Don't be too hard on yourself. Instead just be better each day. I believe in you.",
         "author": "Kaela Kovalskia"
       },
       {
-        "text": "We will never be a perfect human being. Don't be too hard on yourself. Instead just be better each day. I believe in you.",
+        "text": "Take care! Don't get sick :( Stay alive! Live longer! Sleep properly! Eat healthy! Don't work too hard! You're amazing! Thanks. Yee-Haw!",
         "author": "Kaela Kovalskia"
       },
       {
@@ -862,9 +1320,13 @@ window.CONTENT = {
   },
   "profilePhotos": [
     {
-      "src": "assets/photos/profile/00.png",
+      "name": "00.png",
+      "src": "assets/web/profile-00-87a13792-l.webp",
+      "thumb": "assets/web/profile-00-87a13792-s.webp",
       "alt": "Arfandi Qurrata’ain",
-      "caption": ""
+      "caption": "",
+      "type": "Photo",
+      "ratio": 1.0596
     }
   ],
   "designPhotos": [],

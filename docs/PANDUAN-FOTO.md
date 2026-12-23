@@ -6,12 +6,23 @@ Lo tinggal drag and drop foto ke folder yang sesuai, kemudian commit dan push. G
 
 - JPG, JPEG, PNG, WEBP, AVIF, atau GIF. HEIC dari ponsel perlu diekspor ke JPG/WEBP terlebih dahulu.
 - Gunakan `00-cover.jpg`, `01-proses.jpg`, `02-hasil.jpg` agar urutan jelas. Angka diurutkan secara natural, jadi 2 mendahului 10.
-- Foto pertama menjadi cover. Foto berikutnya masuk galeri detail. Artikel hanya menggunakan foto pertama sebagai preview.
-- Foto profil menggunakan file pertama; hero-design mendukung beberapa gambar desain asli.
+- Foto pertama menjadi cover, kecuali `cover` diisi di data. Semua foto di folder tampil saat entri dibuka. Artikel hanya menggunakan foto pertama sebagai preview.
+- Foto di folder `hero-design` dan pendidikan belum dipakai di tampilan sekarang. Gambar pembuka dan foto diri diatur lewat `assets/images/`, lihat PANDUAN-EDIT.md.
 - Folder kosong tidak membuat kotak kosong. Hapus foto lalu push untuk menghapusnya dari website.
 - Nama file boleh mengandung spasi, tetapi nama sederhana lebih mudah dirawat.
-- Rekomendasi ukuran 1200–2000 px dan sekitar 200–600 KB per foto agar halaman ringan. Kompres sendiri sesuai kebutuhan; build tidak mengubah foto asli.
+- Rekomendasi ukuran 1200–2000 px dan sekitar 200–600 KB per foto agar halaman ringan. Build tidak mengubah foto asli.
 - Foto tidak dibaca dari subfolder tambahan. Taruh langsung pada folder entri.
+
+## Versi ringan
+
+Setelah menambah atau mengganti foto, jalankan:
+
+```
+python3 -m pip install pillow
+python3 scripts/optimize_photos.py
+```
+
+Baris pertama cukup sekali. Skrip ini membuat salinan ringan di `assets/web/` dan membuang salinan yang sudah tidak dipakai. Foto asli tidak disentuh. Commit folder `assets/web/` bersama fotonya. Kalau lupa, situs tetap jalan dengan foto asli, hanya lebih berat; build akan memberi tahu jumlahnya.
 
 ## Foto pembuka dan pendidikan
 
@@ -36,7 +47,7 @@ Lo tinggal drag and drop foto ke folder yang sesuai, kemudian commit dan push. G
 | MOBIV: Portable CD4 Monitoring System for HIV Patients Based on Microfluidic Optical Biosensor Integrated with Internet of Things (IoT) | `assets/photos/projects/mobiv/` |
 | MARVIC 2.0 - Autonomous Underwater Vehicle for KRBAI 2024 | `assets/photos/projects/marvic-2-0/` |
 | IoT Si-Tera (Sistem Tsunami Terintegrasi) | `assets/photos/projects/iot-si-tera/` |
-| LINE FOLLOWER ROBOT | `assets/photos/projects/line-follower/` |
+| Line Follower Robot | `assets/photos/projects/line-follower/` |
 | MARVIC 1.0 - ROV Prototype | `assets/photos/projects/marvic-1-0/` |
 
 ## Pengalaman kerja
@@ -63,7 +74,7 @@ Lo tinggal drag and drop foto ke folder yang sesuai, kemudian commit dan push. G
 | Vice Project Officer | `assets/photos/organization/rotation-2023/` |
 | Head of the Science, Research and Technology Department | `assets/photos/organization/himatera-science-research-technology/` |
 | External Relations Staff | `assets/photos/organization/kombo-external-relations/` |
-| PKM Divison Staff | `assets/photos/organization/garuda-sakti-pkm/` |
+| PKM Division Staff | `assets/photos/organization/garuda-sakti-pkm/` |
 
 ## Penghargaan
 
@@ -102,4 +113,4 @@ Tanpa metadata, alt text memakai nama entri. Untuk keterangan lebih jelas, buat 
 }
 ```
 
-Nama key harus sama persis dengan nama file foto, termasuk ekstensi dan huruf besar/kecil. Caption hanya tampil jika diisi. Metadata tidak ikut menjadi halaman publik; alt dan caption yang digunakan saja yang dimasukkan ke data situs.
+Nama key harus sama persis dengan nama file foto, termasuk ekstensi dan huruf besar/kecil. Caption hanya tampil jika diisi. Untuk gambar yang bukan foto, tambahkan `"type": "Render"` atau `"type": "Schematic"` supaya labelnya benar. Metadata tidak ikut menjadi halaman publik; alt dan caption yang digunakan saja yang dimasukkan ke data situs.

@@ -1,0 +1,20 @@
+{
+  "00.jpg": {
+    "alt": "The finished CKIA mini ROV",
+    "caption": "The finished build"
+  },
+  "01.png": {
+    "alt": "Render of the CKIA mini ROV",
+    "caption": "CAD model",
+    "type": "Render"
+  },
+  "02.jpg": {
+    "alt": "The electronics inside the CKIA mini ROV",
+    "caption": "Inside the box"
+  },
+  "03.png": {
+    "alt": "Wiring schematic of the CKIA mini ROV",
+    "caption": "Wiring schematic",
+    "type": "Schematic"
+  }
+}

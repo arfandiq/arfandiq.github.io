@@ -4,7 +4,7 @@ import json, subprocess, shutil
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
-from build import ROOT, GROUPS, load, validate
+from build import ROOT, GROUPS, every_photo, load, validate
 
 class Links(HTMLParser):
     def __init__(self): super().__init__(); self.links=[]; self.ids=[]
@@ -33,6 +33,13 @@ def main():
     if not cv.exists() or not cv.read_bytes().startswith(b'%PDF-'):raise ValueError('Published CV PDF is missing or invalid')
     for forbidden in ('data','docs','scripts','.github','README.md'):
         if (site/forbidden).exists():raise ValueError(f'Unexpected source material in deployment: {forbidden}')
+    generated=(site/'assets/js/content.js').read_text(encoding='utf-8').split('window.CONTENT = ',1)[1].rsplit(';',1)[0]
+    published=every_photo(json.loads(generated.replace('<\\/','</')))
+    for photo in published:
+        for key in ('src','thumb'):
+            if not (site/unquote(photo[key])).is_file():raise ValueError(f'Photo missing from deployment: {photo[key]}')
+    portrait=c['profile'].get('portrait')
+    if portrait and not (site/portrait).is_file():raise ValueError(f'Portrait missing from deployment: {portrait}')
     if shutil.which('node'):
         for filename in ('site.js','content.js'):
             subprocess.run(['node','--check',str(site/'assets/js'/filename)],check=True)

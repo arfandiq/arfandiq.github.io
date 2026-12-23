@@ -35,7 +35,10 @@ Buka http://localhost:4174. Setelah menaruh foto atau mengubah data, tunggu pesa
 | Penghargaan | `data/awards.json` |
 | Articles & Features | `data/articles.json` |
 | Foto asli | `assets/photos/` |
-| Warna, tekstur, ukuran, layout | `assets/css/style.css` |
+| Salinan foto ringan (dibuat `scripts/optimize_photos.py`) | `assets/web/` |
+| Foto diri di About dan gambar ROV pembuka | `assets/images/` |
+| Warna, huruf, corak | `assets/css/referensi.css` |
+| Ukuran, layout, animasi | `assets/css/style.css` |
 | Struktur utama halaman | `index.html` |
 | Interaksi website | `assets/js/site.js` |
 | Otomatisasi GitHub Pages | `.github/workflows/pages.yml` |
@@ -51,7 +54,7 @@ Panduan lanjut: [edit konten dan tambah entri](PANDUAN-EDIT.md) · [foto dan cap
 - Semua 29 nama dan detail entri sesuai CV, termasuk 42 butir tanggung jawab. Ringkasan ada di kartu; teks lengkap tampil di detail.
 - Professional Summary, pendidikan, skills, dan semua tools yang diminta.
 - S.T. berstatus masih berjalan, bukan gelar yang telah diperoleh.
-- Lima link artikel asli, quote dengan petik pembuka dan penutup, serta tanpa nomor telepon di halaman utama.
+- Lima link artikel asli, kutipan yang berganti setiap 15 detik, serta tanpa nomor telepon di halaman utama.
 - Foto profil dan desain asli pada folder terpisah; galeri opsional untuk setiap entri. Folder kosong tidak memunculkan kotak kosong.
 - Pencarian dan filter proyek, navigasi mobile, tab keyboard, dialog dengan Escape dan pengembalian fokus, animasi, reduced-motion, tekstur CSS tanpa ilustrasi.
 - Tombol CV membuka `assets/documents/arfandiqa-cv.pdf`, yaitu PDF CV asli yang disediakan pemilik website.
@@ -72,4 +75,4 @@ python3 scripts/audit_cv.py
 
 `_site/` adalah hasil siap hosting. GitHub Actions hanya mengunggah hasil ini, bukan panduan, sumber data, atau skrip. Link aset relatif mendukung alamat `USERNAME.github.io` maupun `USERNAME.github.io/NAMA-REPO/`.
 
-Font Google Fonts opsional; sistem memakai font bawaan kalau offline. Website tetap dapat dibuka tanpa koneksi setelah file tersedia lokal, kecuali link artikel dan akun eksternal.
+Font Red Hat tersimpan di `assets/fonts/`, jadi situs tidak bergantung pada Google Fonts. Website tetap dapat dibuka tanpa koneksi setelah file tersedia lokal, kecuali link artikel dan akun eksternal.

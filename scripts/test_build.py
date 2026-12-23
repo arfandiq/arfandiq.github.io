@@ -35,6 +35,27 @@ class PhotoWorkflowTest(unittest.TestCase):
         result=build.build()
         self.assertEqual(len(result['projects']),14)
         self.assertTrue((self.root/new['photoFolder']).is_dir())
+    def test_cover_first_and_light_copy(self):
+        file=self.root/'data/projects.json';data=json.loads(file.read_text());data[0]['cover']='02.png';file.write_text(json.dumps(data))
+        build.build();folder=self.root/data[0]['photoFolder']
+        for name in ('00.jpg','01.jpg','02.png'):(folder/name).write_bytes(name.encode())
+        self.assertEqual([p['name'] for p in build.build()['projects'][0]['photos']],['02.png','00.jpg','01.jpg'])
+        copy=self.root/build.WEB_FOLDER/build.web_name(folder/'00.jpg','l')
+        copy.parent.mkdir(parents=True);copy.write_bytes(b'RIFF0000WEBPVP8X'+bytes(8)+(1599).to_bytes(3,'little')+(799).to_bytes(3,'little'))
+        light,original=build.build()['projects'][0]['photos'][1:]
+        self.assertEqual((light['src'],light['ratio']),(copy.relative_to(self.root).as_posix(),2.0))
+        self.assertTrue(original['src'].endswith('/01.jpg'))
+        (folder/'00.jpg').write_bytes(b'changed photo')
+        self.assertTrue(build.build()['projects'][0]['photos'][1]['src'].endswith('/00.jpg'))
+    def test_team_entry_needs_a_role(self):
+        file=self.root/'data/projects.json';data=json.loads(file.read_text());data[0].update(by='team',role='');file.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'needs your role'):build.build()
+    def test_course_project_needs_course_name(self):
+        file=self.root/'data/projects.json';data=json.loads(file.read_text());data[0].update(by='course');file.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'needs the course name'):build.build()
+    def test_range_rejects_unknown_entry(self):
+        file=self.root/'data/profile.json';data=json.loads(file.read_text());data['range'][0]['entries'].append(['not-there','X']);file.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'unknown id'):build.build()
     def test_duplicate_id_is_rejected(self):
         file=self.root/'data/projects.json';data=json.loads(file.read_text());data.append(data[0]);file.write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError,'Duplicate id'):build.build()

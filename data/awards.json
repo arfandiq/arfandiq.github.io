@@ -6,22 +6,22 @@
     "date": "09/2025",
     "summary": "PURE-it: Carpal Tunnel Syndrome detection and rehabilitation. Team Captain; mechanical development, programming, sensing, and detection and rehabilitation prototype integration.",
     "paragraphs": [
-      "Received a Gold Medal for PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology, a healthcare technology prototype for Carpal Tunnel Syndrome detection and rehabilitation. Served as Team Captain and contributed to mechanical development, programming, sensing integration, and the development of the prototype’s detection and rehabilitation systems."
+      "The PURE-it team received a Gold Medal for PURE-it: Portable Utility for Rehabilitation & Examination Innovative Technology, a healthcare prototype for Carpal Tunnel Syndrome detection and rehabilitation."
     ],
     "bullets": [],
-    "photoFolder": "assets/photos/awards/wice-2025-gold"
-  },
-  {
-    "id": "sauvc",
-    "title": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
-    "org": "IEEE Oceanic Engineering Society (OES) Singapore Chapter",
-    "date": "03/2025",
-    "summary": "MARE VICTOR. Team Leader and Senior Programming Support; AUV programming, autonomous navigation, computer vision, integration, troubleshooting, and competition preparation.",
-    "paragraphs": [
-      "Achieved 22st place internationally with MARE VICTOR at the Singapore AUV Challenge 2025. Served as Team Leader and Senior Support Programming, contributing to AUV programming, autonomous navigation, computer vision, system integration, technical troubleshooting, and overall competition preparation."
-    ],
-    "bullets": [],
-    "photoFolder": "assets/photos/awards/sauvc-2025-finalist"
+    "photoFolder": "assets/photos/awards/wice-2025-gold",
+    "result": "Gold",
+    "heading": "Gold Medal",
+    "event": "World Invention Competition and Exhibition (WICE)",
+    "by": "team",
+    "byLabel": "PURE-it team",
+    "role": "Team Captain",
+    "work": [
+      "Mechanical development",
+      "Programming",
+      "Sensing integration",
+      "Detection and rehabilitation systems"
+    ]
   },
   {
     "id": "pimnas",
@@ -30,10 +30,47 @@
     "date": "10/2024",
     "summary": "MOBIV, PKM-KC 2 category. Team Leader from the funding stage through PIMNAS; electrical systems, AI-based CD4 estimation, and project presentation.",
     "paragraphs": [
-      "Led the development of MOBIV: Portable CD4 Monitoring System for HIV Patients Based on Microfluidic Optical Biosensor Integrated with Internet of Things (IoT), from the PKM-KC 2024 funding stage through PIMNAS 37. Served as Team Leader and contributed to the electrical system and AI-based CD4 estimation. Presented the project in the PKM-KC 2 category and received a Bronze Medal in the Presentation Category."
+      "The MOBIV team received a Bronze Medal in the Presentation Category. MOBIV is a portable CD4 monitoring system for HIV patients, based on a microfluidic optical biosensor integrated with IoT."
     ],
     "bullets": [],
-    "photoFolder": "assets/photos/awards/pimnas-37-bronze"
+    "photoFolder": "assets/photos/awards/pimnas-37-bronze",
+    "result": "Bronze",
+    "heading": "Bronze Medal",
+    "event": "PIMNAS 37, PKM-KC 2 Presentation Category",
+    "by": "team",
+    "byLabel": "MOBIV team",
+    "role": "Team Leader",
+    "work": [
+      "Electrical system",
+      "AI-based CD4 estimation",
+      "Project presentation"
+    ]
+  },
+  {
+    "id": "sauvc",
+    "title": "Finalist - Singapore AUV Challenge (SAUVC) 2025",
+    "org": "IEEE Oceanic Engineering Society (OES) Singapore Chapter",
+    "date": "03/2025",
+    "summary": "MARE VICTOR. Team Leader and Senior Programming Support; AUV programming, autonomous navigation, computer vision, integration, troubleshooting, and competition preparation.",
+    "paragraphs": [
+      "MARE VICTOR was a finalist and placed 21st internationally with MARVIC 2.5, an Autonomous Underwater Vehicle developed from the MARVIC 2.0 robot."
+    ],
+    "bullets": [],
+    "photoFolder": "assets/photos/awards/sauvc-2025-finalist",
+    "result": "21st",
+    "heading": "Finalist, 21st place",
+    "event": "Finalist, Singapore AUV Challenge (SAUVC) 2025",
+    "by": "team",
+    "byLabel": "MARE VICTOR team",
+    "role": "Team Leader, Senior Programming Support",
+    "work": [
+      "AUV programming",
+      "Autonomous navigation",
+      "Computer vision",
+      "System integration",
+      "Troubleshooting",
+      "Competition preparation"
+    ]
   },
   {
     "id": "krbai",
@@ -42,10 +79,24 @@
     "date": "07/2024",
     "summary": "MARE VICTOR. Team Captain and Programmer; AUV navigation through obstacles and gates, computer vision, programming, system integration, and competition preparation.",
     "paragraphs": [
-      "Achieved 9th place nationally with MARE VICTOR in the Indonesian Underwater Robot Contest. Served as Team Captain and Programmer, coordinating the development of an Autonomous Underwater Vehicle (AUV) capable of autonomous navigation through obstacles and multiple gates. Contributed to computer vision, programming, system integration, and competition preparation."
+      "MARE VICTOR was a national finalist and placed 9th with an Autonomous Underwater Vehicle developed to navigate obstacles and multiple gates on its own."
     ],
     "bullets": [],
-    "photoFolder": "assets/photos/awards/krbai-2024-finalist"
+    "photoFolder": "assets/photos/awards/krbai-2024-finalist",
+    "result": "9th",
+    "heading": "Finalist, 9th place",
+    "event": "Finalist, Kontes Robot Bawah Air Indonesia (KRBAI) 2024",
+    "by": "team",
+    "byLabel": "MARE VICTOR team",
+    "role": "Team Captain, Programmer",
+    "work": [
+      "Team and development coordination",
+      "Computer vision",
+      "Programming",
+      "System integration",
+      "Competition preparation"
+    ],
+    "cover": "01.jpg"
   },
   {
     "id": "pkm",
@@ -54,9 +105,18 @@
     "date": "03/2024",
     "summary": "MOBIV microfluidic optical biosensor with IoT and AI. Team Leader coordinating electrical development, programming, and prototype integration.",
     "paragraphs": [
-      "Received funding through the Program Kreativitas Mahasiswa – Karsa Cipta (PKM-KC) for the development of MOBIV, a portable CD4 monitoring system integrating a microfluidic optical biosensor, IoT, and artificial intelligence. Served as Team Leader and coordinated the project’s technical development across electrical, programming, and prototype integration activities."
+      "The MOBIV team received funding through the Program Kreativitas Mahasiswa, Karsa Cipta (PKM-KC) to develop MOBIV, a portable CD4 monitoring system that combines a microfluidic optical biosensor, IoT, and artificial intelligence."
     ],
     "bullets": [],
-    "photoFolder": "assets/photos/awards/pkm-kc-2024-funding"
+    "photoFolder": "assets/photos/awards/pkm-kc-2024-funding",
+    "result": "Funded",
+    "heading": "Funding awardee",
+    "event": "PKM-KC Pendanaan 2024",
+    "by": "team",
+    "byLabel": "MOBIV team",
+    "role": "Team Leader",
+    "work": [
+      "Coordination of the electrical, programming, and prototype integration work"
+    ]
   }
 ]

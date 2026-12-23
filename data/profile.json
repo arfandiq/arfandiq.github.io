@@ -10,8 +10,155 @@
     "beneath the",
     "surface."
   ],
-  "introduction": "I’m Arfandi Qurrata’ain. I build underwater robots and intelligent systems, connecting mechanical design, electronics, and code.",
-  "summary": "Final-year Robotics and Artificial Intelligence Engineering student at Universitas Airlangga with hands-on experience in underwater robotics, autonomous systems, embedded systems, and artificial intelligence. Experienced in developing ROV and AUV platforms, integrating mechanical, electrical, and software systems, and implementing ROS-based robotics applications. Demonstrated leadership in multidisciplinary robotics teams, research projects, and national and international competitions. Currently conducting undergraduate thesis on implementing optical flow sensor, depth sensor, and IMU integration on an underwater ROV for two-dimensional mapping.",
+  "introduction": "I’m Arfandi Qurrata’ain, and I build robots that work underwater. I design the frame, solder the electronics, write the code, then put it all in the water to see what breaks. Some robots I build on my own, others with a team. When I’m not building one, I’m usually teaching students to build theirs.",
+  "currentWork": {
+    "label": "Current exploration:",
+    "text": "finding position without GPS. Underwater mapping with ROV PEMALOE.",
+    "specs": [
+      [
+        "Computer",
+        "Raspberry Pi 5"
+      ],
+      [
+        "Controller",
+        "Pixhawk"
+      ],
+      [
+        "Software",
+        "ROS 2"
+      ],
+      [
+        "Optical flow",
+        "PMW3901"
+      ]
+    ]
+  },
+  "summary": [
+    "I’m a final-year Robotics and Artificial Intelligence Engineering student at Universitas Airlangga. Underwater robots are what I work on most, and I have also built healthcare prototypes, ground robots, IoT systems, and machine learning and computer vision projects.",
+    "Since 2023 I have led robotics teams to national and international competitions, taught robotics and electronics to school students, and run student programs on campus. For my undergraduate thesis, I’m combining an optical flow sensor, a depth sensor, and an IMU on an underwater ROV so it can map in two dimensions."
+  ],
+  "range": [
+    {
+      "title": "Underwater robotics",
+      "text": "Two ROVs built on my own, where I handle the mechanical design, electronics, programming, and testing, and three underwater robots built with the MARE VICTOR team.",
+      "entries": [
+        [
+          "pemaloe",
+          "ROV PEMALOE"
+        ],
+        [
+          "ckia",
+          "CKIA"
+        ],
+        [
+          "marvic25",
+          "MARVIC 2.5"
+        ],
+        [
+          "marvic20",
+          "MARVIC 2.0"
+        ],
+        [
+          "marvic10",
+          "MARVIC 1.0"
+        ]
+      ]
+    },
+    {
+      "title": "Ground robots and IoT",
+      "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three are group projects from my courses.",
+      "entries": [
+        [
+          "agv",
+          "Mini AGV"
+        ],
+        [
+          "line",
+          "Line Follower"
+        ],
+        [
+          "sitera",
+          "IoT Si-Tera"
+        ]
+      ]
+    },
+    {
+      "title": "AI and computer vision",
+      "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The clipping project is my own, the others were done in a team.",
+      "entries": [
+        [
+          "marvic20",
+          "MARVIC 2.0"
+        ],
+        [
+          "tire",
+          "Tire monitoring"
+        ],
+        [
+          "clipping",
+          "Livestream clipping"
+        ],
+        [
+          "stock",
+          "Stock forecasting"
+        ]
+      ]
+    },
+    {
+      "title": "Healthcare technology",
+      "text": "A prototype that detects and rehabilitates Carpal Tunnel Syndrome, and a portable CD4 monitor for HIV patients. Both were built with a team, and both won a medal.",
+      "entries": [
+        [
+          "pure",
+          "PURE-it"
+        ],
+        [
+          "mobiv",
+          "MOBIV"
+        ]
+      ]
+    },
+    {
+      "title": "Teaching",
+      "text": "Robotics, electronics, and ROV classes for school students since 2023, from reading components and soldering to programming and testing their own robots.",
+      "entries": [
+        [
+          "sri",
+          "Sekolah Robot Indonesia"
+        ],
+        [
+          "freelance",
+          "Freelance instructor"
+        ]
+      ]
+    },
+    {
+      "title": "Leading teams and programs",
+      "text": "Led the teams that competed at KRBAI, SAUVC, PIMNAS, and WICE, headed a student research department with seven programs, and oversaw a robot competition with 28 teams.",
+      "entries": [
+        [
+          "leader",
+          "MARE VICTOR"
+        ],
+        [
+          "himatera",
+          "HIMATERA UNAIR"
+        ],
+        [
+          "airo",
+          "AIROFEST"
+        ]
+      ]
+    }
+  ],
+  "focus": [
+    "Underwater robotics",
+    "robotics",
+    "embedded systems",
+    "applied AI",
+    "computer vision",
+    "IoT"
+  ],
   "skills": [
     "Robot Operating System 1 (ROS 1)",
     "Robot Operating System 2 (ROS 2)",
@@ -40,6 +187,8 @@
     "QGroundControl",
     "MissionPlanner"
   ],
+  "portrait": "assets/images/potret.webp",
+  "portraitAlt": "Arfandi Qurrata’ain in a blue jacket, pointing at the camera",
   "profilePhotoFolder": "assets/photos/profile",
   "designPhotoFolder": "assets/photos/hero-design",
   "quote": {
@@ -48,11 +197,11 @@
   },
   "quotes": [
     {
-      "text": "Take care! Don't get sick :( Stay alive! Live longer! Sleep properly! Eat healthy! Don't work too hard! You're amazing! Thanks. Yee-Haw!",
+      "text": "We will never be a perfect human being. Don't be too hard on yourself. Instead just be better each day. I believe in you.",
       "author": "Kaela Kovalskia"
     },
     {
-      "text": "We will never be a perfect human being. Don't be too hard on yourself. Instead just be better each day. I believe in you.",
+      "text": "Take care! Don't get sick :( Stay alive! Live longer! Sleep properly! Eat healthy! Don't work too hard! You're amazing! Thanks. Yee-Haw!",
       "author": "Kaela Kovalskia"
     },
     {

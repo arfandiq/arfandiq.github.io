@@ -1,0 +1,23 @@
+{
+  "00.png": {
+    "alt": "Render of ROV PEMALOE on a dark background",
+    "caption": "CAD model",
+    "type": "Render"
+  },
+  "01.jpeg": {
+    "alt": "ROV PEMALOE on a bench with its tether connected",
+    "caption": "The assembled ROV with its tether"
+  },
+  "02.png": {
+    "alt": "A hand holding the electronics tray of ROV PEMALOE",
+    "caption": "The electronics tray, outside its tube"
+  },
+  "03.jpg": {
+    "alt": "The ROV PEMALOE operator interface on a laptop",
+    "caption": "The operator interface"
+  },
+  "04.jpg": {
+    "alt": "ROV PEMALOE beside a laptop during bench work",
+    "caption": "Bench work"
+  }
+}

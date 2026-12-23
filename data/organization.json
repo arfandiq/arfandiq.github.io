@@ -4,7 +4,7 @@
     "title": "Senior Support",
     "org": "MARE VICTOR",
     "date": "11/2024 - 02/2026",
-    "summary": "Led the SAUVC 2025 team and supported programming, autonomous robotics, computer vision, technical decisions, and troubleshooting. Supported administration, correspondence, and competition preparation. Achieved 22nd place internationally. MARE VICTOR is KOMBO UNAIR’s underwater robotics research team.",
+    "summary": "Led the SAUVC 2025 team and supported programming, autonomous robotics, computer vision, technical decisions, and troubleshooting. Supported administration, correspondence, and competition preparation. The team placed 21st internationally. MARE VICTOR is KOMBO UNAIR’s underwater robotics research team.",
     "paragraphs": [
       "MARE VICTOR is KOMBO UNAIR’s underwater robotics research team focused on the development of ROV and AUV systems for national and international competitions."
     ],
@@ -13,7 +13,7 @@
       "Provided senior support to the programming division, particularly in system development, autonomous robotics, and computer vision.",
       "Supported technical decision-making and troubleshooting across programming and system integration activities.",
       "Assisted with non-technical team operations, including administration, correspondence, and competition preparation.",
-      "Achieved 22nd place internationally at SAUVC 2025."
+      "The team was a finalist and placed 21st internationally at SAUVC 2025."
     ],
     "location": "Surabaya",
     "photoFolder": "assets/photos/organization/mare-victor-senior-support"
@@ -117,7 +117,7 @@
   },
   {
     "id": "garuda",
-    "title": "PKM Divison Staff",
+    "title": "PKM Division Staff",
     "org": "Garuda Sakti Universitas Airlangga",
     "date": "02/2023 - 12/2024",
     "summary": "Supported PKM implementation and coordination, KIM Universitas Airlangga as an internal PKM selection process, training and preparation for PIMNAS, and administrative programs for student research, innovation, and academic competitions.",
