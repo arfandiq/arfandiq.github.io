@@ -66,7 +66,7 @@
     },
     {
       "title": "Ground robots and IoT",
-      "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three are group projects from my courses.",
+      "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three were group final projects for my courses.",
       "entries": [
         [
           "agv",
@@ -84,7 +84,7 @@
     },
     {
       "title": "AI and computer vision",
-      "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The clipping project is my own, the others were done in a team.",
+      "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The underwater detection was part of MARVIC 2.0. The other three were final projects for my courses, and I did the clipping one on my own.",
       "entries": [
         [
           "marvic20",
@@ -185,7 +185,7 @@
     "YOLOv8",
     "Arduino IDE",
     "QGroundControl",
-    "MissionPlanner"
+    "Mission Planner"
   ],
   "portrait": "assets/images/potret.webp",
   "portraitAlt": "Arfandi Qurrata’ain in a blue jacket, pointing at the camera",
@@ -217,7 +217,7 @@
     "location": "Surabaya",
     "credential": "S.T./B.E.",
     "status": "In progress",
-    "description": "Focused on robotics, autonomous systems, artificial intelligence, and embedded systems, with hands-on experience in robotic system development and sensor integration. Currently conducting undergraduate thesis on implementing optical flow sensor, depth sensor, and IMU integration on an underwater ROV for two-dimensional mapping.",
+    "description": "Focused on robotics, autonomous systems, artificial intelligence, and embedded systems, with hands-on experience in robotic system development and sensor integration. Undergraduate thesis in progress: implementation of optical flow, depth, and IMU sensors on an underwater ROV for two-dimensional mapping.",
     "photoFolder": "assets/photos/education/universitas-airlangga"
   },
   "socials": [

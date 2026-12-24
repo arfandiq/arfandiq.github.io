@@ -79,9 +79,9 @@ window.CONTENT = {
       "title": "Stock Price Forecasting in Emerging Markets: A Controlled Empirical Evaluation with Consistent Feature Representation",
       "date": "10/2025 - 12/2025",
       "category": "Machine learning",
-      "summary": "Machine Learning Theory group project exploring stock price forecasting in emerging markets.",
+      "summary": "Group final project for the Machine Learning Theory course, exploring stock price forecasting in emerging markets.",
       "paragraphs": [
-        "Group project for the Machine Learning Theory course focused on stock price forecasting in emerging markets. The group conducted a controlled empirical evaluation using consistent feature representation, including data preprocessing, feature preparation, model experimentation, and quantitative performance comparison across forecasting approaches."
+        "Group final project for the Machine Learning Theory course focused on stock price forecasting in emerging markets. The group conducted a controlled empirical evaluation using consistent feature representation, including data preprocessing, feature preparation, model experimentation, and quantitative performance comparison across forecasting approaches. Contributed to developing the program and writing the project report."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/stock-price-forecasting",
@@ -89,9 +89,9 @@ window.CONTENT = {
       "featuredOrder": 0,
       "tags": [],
       "by": "course",
-      "byLabel": "Group course project",
+      "byLabel": "Group final course project",
       "course": "Machine Learning Theory",
-      "role": "",
+      "role": "Program development, report writing",
       "photos": []
     },
     {
@@ -202,9 +202,9 @@ window.CONTENT = {
       "title": "Automatic VTuber Livestream Clipping Using Machine Learning - Case Study: Kaela Kovalskia",
       "date": "06/2025",
       "category": "Machine learning",
-      "summary": "An individual Cloud Computing project for automatically identifying and clipping relevant livestream segments using machine learning.",
+      "summary": "An individual final project for the Cloud Computing course: automatically identifying and clipping relevant livestream segments using machine learning.",
       "paragraphs": [
-        "Individual project for the Cloud Computing course focused on automatically identifying and clipping relevant segments from VTuber livestreams using machine learning. Developed a processing workflow integrating yt-dlp for media acquisition, Whisper for audio transcription, audio feature extraction, Random Forest and Support Vector Machine (SVM) for classification, and Streamlit for the interactive application."
+        "Individual final project for the Cloud Computing course focused on automatically identifying and clipping relevant segments from VTuber livestreams using machine learning. Developed a processing workflow integrating yt-dlp for media acquisition, Whisper for audio transcription, audio feature extraction, Random Forest and Support Vector Machine (SVM) for classification, and Streamlit for the interactive application."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/automatic-vtuber-clipping",
@@ -216,7 +216,7 @@ window.CONTENT = {
         "Streamlit"
       ],
       "by": "individual",
-      "byLabel": "Individual course project",
+      "byLabel": "Individual final course project",
       "course": "Cloud Computing",
       "role": "",
       "pipelineCaption": "From a full livestream to the selected clips",
@@ -280,9 +280,9 @@ window.CONTENT = {
       "title": "Mini AGV Robot",
       "date": "08/2024 - 12/2024",
       "category": "Embedded systems",
-      "summary": "Robotics Experiment II group project: autonomous line following and transporting an AGV trolley to a designated destination.",
+      "summary": "Group final project for the Robotics Experiment II course: autonomous line following and transporting an AGV trolley to a designated destination.",
       "paragraphs": [
-        "Group project for the Robotics Experiment II course. The group developed a mini Automated Guided Vehicle capable of autonomous line following and transporting an AGV trolley from the starting point to the designated destination. Served as Group Coordinator and contributed to system integration, programming, and testing."
+        "Group final project for the Robotics Experiment II course. The group developed a mini Automated Guided Vehicle capable of autonomous line following and transporting an AGV trolley from the starting point to the designated destination. Served as Group Coordinator and contributed to system integration, programming, and testing."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/mini-agv",
@@ -290,7 +290,7 @@ window.CONTENT = {
       "featuredOrder": 0,
       "tags": [],
       "by": "course",
-      "byLabel": "Group course project",
+      "byLabel": "Group final course project",
       "course": "Robotics Experiment II",
       "role": "Group Coordinator",
       "photos": [
@@ -310,9 +310,9 @@ window.CONTENT = {
       "title": "Motorcycle Tubeless Tire Condition Monitoring Using Computer Vision",
       "date": "08/2024 - 12/2024",
       "category": "Machine learning",
-      "summary": "Computer Vision group project for image-based tire condition monitoring and texture analysis.",
+      "summary": "Group final project for the Computer Vision course: image-based tire condition monitoring and texture analysis.",
       "paragraphs": [
-        "Group project for the Computer Vision course focused on developing an image-based system for monitoring motorcycle tubeless tire conditions using computer vision and texture analysis. Contributed to dataset collection and implemented Gray-Level Co-occurrence Matrix (GLCM) feature extraction for image-based tire condition analysis."
+        "Group final project for the Computer Vision course focused on developing an image-based system for monitoring motorcycle tubeless tire conditions using computer vision and texture analysis. Contributed to dataset collection and implemented Gray-Level Co-occurrence Matrix (GLCM) feature extraction for image-based tire condition analysis."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/tire-condition-monitoring",
@@ -320,7 +320,7 @@ window.CONTENT = {
       "featuredOrder": 0,
       "tags": [],
       "by": "course",
-      "byLabel": "Group course project",
+      "byLabel": "Group final course project",
       "course": "Computer Vision",
       "role": "Dataset collection, GLCM feature extraction",
       "photos": []
@@ -388,9 +388,9 @@ window.CONTENT = {
       "title": "IoT Si-Tera (Sistem Tsunami Terintegrasi)",
       "date": "06/2024",
       "category": "Embedded systems",
-      "summary": "Internet of Things group project for integrated tsunami monitoring.",
+      "summary": "Group final project for the Internet of Things course: integrated tsunami monitoring.",
       "paragraphs": [
-        "Group project for the Internet of Things course focused on developing an integrated IoT-based tsunami monitoring system. Contributed to programming and integrating the water-level sensing subsystem to monitor changes in water conditions and support the system's IoT-based monitoring functionality."
+        "Group final project for the Internet of Things course focused on developing an integrated IoT-based tsunami monitoring system. Contributed to programming and integrating the water-level sensing subsystem to monitor changes in water conditions and support the system's IoT-based monitoring functionality."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/iot-si-tera",
@@ -398,7 +398,7 @@ window.CONTENT = {
       "featuredOrder": 0,
       "tags": [],
       "by": "course",
-      "byLabel": "Group course project",
+      "byLabel": "Group final course project",
       "course": "Internet of Things",
       "role": "Water-level sensing",
       "photos": []
@@ -408,9 +408,9 @@ window.CONTENT = {
       "title": "Line Follower Robot",
       "date": "02/2024 - 06/2024",
       "category": "Embedded systems",
-      "summary": "Robotics Experiment I group project developing an autonomous line follower mobile robot.",
+      "summary": "Group final project for the Robotics Experiment I course: an autonomous line follower mobile robot.",
       "paragraphs": [
-        "Group project for the Robotics Experiment I course. The group developed a line follower mobile robot. Served as Group Coordinator. Contributed to robot assembly, sensor integration, programming, and autonomous line-following functionality."
+        "Group final project for the Robotics Experiment I course. The group developed a line follower mobile robot. Served as Group Coordinator. Contributed to robot assembly, sensor integration, programming, and autonomous line-following functionality."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/line-follower",
@@ -418,7 +418,7 @@ window.CONTENT = {
       "featuredOrder": 0,
       "tags": [],
       "by": "course",
-      "byLabel": "Group course project",
+      "byLabel": "Group final course project",
       "course": "Robotics Experiment I",
       "role": "Group Coordinator",
       "photos": [
@@ -526,12 +526,12 @@ window.CONTENT = {
       "title": "Underwater Robotics Engineer Intern",
       "org": "CV. ROV INDONESIA (SUROVOTIC)",
       "date": "07/2025 - Present",
-      "summary": "Work independently on two underwater robotics systems: a completed 3-DoF mini ROV and a thesis ROV still in progress. The work covers mechanical design, electrical integration, embedded programming, integration, and testing. Built the mini ROV with BLDC thrusters, a 4-in-1 ESC, and Arduino Nano. Currently developing a ROS 2-based underwater ROV integrating optical flow sensor, depth sensor, and IMU for two-dimensional mapping as part of undergraduate thesis.",
+      "summary": "Work independently on two underwater robotics systems: a completed 3-DoF mini ROV and a thesis ROV still in progress. The work covers mechanical design, electrical integration, embedded programming, integration, and testing. Built the mini ROV with BLDC thrusters, a 4-in-1 ESC, and Arduino Nano. Currently developing a ROS 2-based underwater ROV that integrates an optical flow sensor, a depth sensor, and an IMU for two-dimensional mapping, as part of an undergraduate thesis.",
       "paragraphs": [],
       "bullets": [
         "Work independently on two underwater robotics systems: a completed 3-DoF mini ROV and a thesis ROV still in progress. The work covers mechanical design, electrical integration, embedded programming, system integration, and testing.",
         "Designed and built a 3-DoF mini ROV using BLDC thrusters, a 4-in-1 ESC, and an Arduino Nano-based control system.",
-        "Currently developing a ROS 2-based underwater ROV integrating Raspberry Pi 5, Pixhawk, PMW3901 optical flow sensor, IMU, and pressure-based depth sensing for implementing sensor integration and two-dimensional mapping as part of undergraduate thesis."
+        "Currently developing a ROS 2-based underwater ROV that integrates a Raspberry Pi 5, a Pixhawk, a PMW3901 optical flow sensor, an IMU, and pressure-based depth sensing for two-dimensional mapping, as part of an undergraduate thesis."
       ],
       "location": "Surabaya",
       "photoFolder": "assets/photos/internship/surovotic",
@@ -1137,7 +1137,7 @@ window.CONTENT = {
       },
       {
         "title": "Ground robots and IoT",
-        "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three are group projects from my courses.",
+        "text": "A line follower, a mini AGV that moves a trolley to its destination, and water-level sensing for a tsunami monitoring system. All three were group final projects for my courses.",
         "entries": [
           [
             "agv",
@@ -1155,7 +1155,7 @@ window.CONTENT = {
       },
       {
         "title": "AI and computer vision",
-        "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The clipping project is my own, the others were done in a team.",
+        "text": "Object detection trained on more than 5,000 underwater images, tire texture analysis, stock price forecasting, and automatic livestream clipping. The underwater detection was part of MARVIC 2.0. The other three were final projects for my courses, and I did the clipping one on my own.",
         "entries": [
           [
             "marvic20",
@@ -1256,7 +1256,7 @@ window.CONTENT = {
       "YOLOv8",
       "Arduino IDE",
       "QGroundControl",
-      "MissionPlanner"
+      "Mission Planner"
     ],
     "portrait": "assets/images/potret.webp",
     "portraitAlt": "Arfandi Qurrata’ain in a blue jacket, pointing at the camera",
@@ -1288,7 +1288,7 @@ window.CONTENT = {
       "location": "Surabaya",
       "credential": "S.T./B.E.",
       "status": "In progress",
-      "description": "Focused on robotics, autonomous systems, artificial intelligence, and embedded systems, with hands-on experience in robotic system development and sensor integration. Currently conducting undergraduate thesis on implementing optical flow sensor, depth sensor, and IMU integration on an underwater ROV for two-dimensional mapping.",
+      "description": "Focused on robotics, autonomous systems, artificial intelligence, and embedded systems, with hands-on experience in robotic system development and sensor integration. Undergraduate thesis in progress: implementation of optical flow, depth, and IMU sensors on an underwater ROV for two-dimensional mapping.",
       "photoFolder": "assets/photos/education/universitas-airlangga"
     },
     "socials": [

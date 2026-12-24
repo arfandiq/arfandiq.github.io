@@ -4,10 +4,9 @@ Versi final website Ocean-Tech Editorial untuk GitHub Pages. Semua file yang per
 
 ## Mulai dari sini
 
-1. Baca [panduan upload GitHub Pages](PUBLISH-GITHUB-PAGES.md).
-2. Taruh foto profil di `assets/photos/profile/`.
-3. Taruh foto proyek/pengalaman ke folder yang sesuai dalam `assets/photos/`. Lihat [peta folder foto](PANDUAN-FOTO.md).
-4. Commit dan push ke `main` atau `master`. GitHub Actions membaca folder foto, membangun situs, lalu menerbitkan pembaruan.
+1. Taruh foto profil di `assets/photos/profile/`.
+2. Taruh foto proyek/pengalaman ke folder yang sesuai dalam `assets/photos/`. Lihat [peta folder foto](PANDUAN-FOTO.md).
+3. Commit dan push ke `main` atau `master`. GitHub Actions membaca folder foto, membangun situs, lalu menerbitkan pembaruan.
 
 **Pengaturan satu kali di GitHub diperlukan:** Settings → Pages → Build and deployment → Source → GitHub Actions. Setelah itu, pembaruan lewat push akan otomatis diproses.
 
@@ -45,7 +44,7 @@ Buka http://localhost:4174. Setelah menaruh foto atau mengubah data, tunggu pesa
 
 **Jangan edit `assets/js/content.js` langsung.** File tersebut dibuat ulang dari `data/` saat build. Ganti `assets/documents/arfandiqa-cv.pdf` jika ingin memperbarui CV. File JSON menggunakan tanda petik dua, tanpa komentar atau koma terakhir.
 
-Panduan lanjut: [edit konten dan tambah entri](PANDUAN-EDIT.md) · [foto dan caption](PANDUAN-FOTO.md) · [catatan sumber](SUMBER-DAN-VERIFIKASI.md).
+Panduan lanjut: [edit konten dan tambah entri](PANDUAN-EDIT.md) · [foto dan caption](PANDUAN-FOTO.md).
 
 ## Isi final
 
@@ -65,12 +64,6 @@ Panduan lanjut: [edit konten dan tambah entri](PANDUAN-EDIT.md) · [foto dan cap
 python3 scripts/build.py --output _site
 python3 scripts/check.py
 python3 scripts/test_build.py
-```
-
-Pemeriksaan sumber awal CV (wajar berubah setelah lo sengaja memperbarui isi):
-
-```bash
-python3 scripts/audit_cv.py
 ```
 
 `_site/` adalah hasil siap hosting. GitHub Actions hanya mengunggah hasil ini, bukan panduan, sumber data, atau skrip. Link aset relatif mendukung alamat `USERNAME.github.io` maupun `USERNAME.github.io/NAMA-REPO/`.

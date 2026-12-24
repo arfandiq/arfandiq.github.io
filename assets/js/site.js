@@ -4,6 +4,9 @@ const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C = window.CONTENT;
 const P = C.profile;
+// All motion is skipped when the visitor asks for reduced motion.
+const MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const GROUPS = ['projects','work','internship','organization','awards'];
 const allEntries = GROUPS.flatMap(group => C[group].map(entry => ({...entry, group})));
 
@@ -50,7 +53,9 @@ function fill(selector, html) { const element = $(selector); element.innerHTML =
 // Opening, about, contact.
 document.title = P.brand;
 document.querySelectorAll('.p-brand').forEach(el => { el.textContent = P.brand; });
-$('#hero-title').innerHTML = P.heroTitle.map(esc).join('<br>');
+// The title is already in index.html so its entrance starts with the first paint. It is only rewritten when profile.json differs.
+const splitLines = lines => lines.map(line => `<span class="p-l"><span>${line}</span></span>`).join(' ');
+if ($('#hero-title').textContent.trim() !== P.heroTitle.join(' ')) $('#hero-title').innerHTML = splitLines(P.heroTitle.map(esc));
 $('#introduction').textContent = P.introduction;
 if (P.currentWork) fill('#current-work', `<p><b>${esc(P.currentWork.label)}</b> ${esc(P.currentWork.text)}</p><dl>${P.currentWork.specs.map(([term,value]) => spec(term,value)).join('')}</dl>`);
 else $('#current-work').hidden = true;
@@ -78,7 +83,7 @@ fill('#social-links', (P.socials || []).map(s => `<li><a href="${esc(s.url)}" ta
 if (P.anonymousMessage) $('#anonymous-link').href = P.anonymousMessage.url; else $('#anonymous').hidden = true;
 
 // Experience tabs. A photo shows beside the list when an entry in that group has one.
-function showExperience(group) {
+function showExperience(group, direction = 0) {
   const entries = C[group];
   const photo = entries.flatMap(photosOf)[0];
   $('#experience-list').setAttribute('aria-labelledby', `tab-${group}`);
@@ -88,13 +93,20 @@ function showExperience(group) {
   $('#experience-layout').classList.toggle('is-full', !photo);
   figure.innerHTML = photo ? large(photo) + `<figcaption><span class="rv-kotak">${esc(photo.type)}</span>${esc(photo.caption || photo.alt)}</figcaption>` : '';
   figure.querySelector('img')?.addEventListener('error', () => { figure.hidden = true; $('#experience-layout').classList.add('is-full'); }, {once: true});
+  if (!MOTION || !direction) return;
+  // The new list comes in from the side of the chosen tab.
+  [...$('#experience-list').children].forEach((item, i) => item.animate([{opacity: 0, transform: `translateX(${direction * 44}px)`}, {opacity: 1, transform: 'none'}], {duration: 460, delay: Math.min(i, 6) * 45, easing: EASE, fill: 'backwards'}));
+  if (photo) figure.querySelector('img').animate([{clipPath: direction > 0 ? 'inset(0 0 0 100% round 10px)' : 'inset(0 100% 0 0 round 10px)', transform: 'scale(1.06)'}, {clipPath: 'inset(0 0 0 0 round 10px)', transform: 'none'}], {duration: 620, easing: EASE});
 }
 const tabs = [...document.querySelectorAll('[data-tab]')];
 tabs.forEach((button, i) => {
   button.querySelector('b').textContent = C[button.dataset.tab].length;
   button.onclick = () => {
+    const from = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    if (from === i) return;
     tabs.forEach(tab => { tab.setAttribute('aria-selected', tab === button); tab.tabIndex = tab === button ? 0 : -1; });
-    showExperience(button.dataset.tab);
+    movePill(button, true);
+    showExperience(button.dataset.tab, Math.sign(i - from));
   };
   button.onkeydown = event => {
     const target = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
@@ -102,6 +114,15 @@ tabs.forEach((button, i) => {
   };
 });
 showExperience('work');
+// One orange field slides behind the tabs.
+const tabBar = $('.p-tabs'), pill = document.createElement('span');
+pill.className = 'p-pill'; pill.setAttribute('role', 'presentation'); tabBar.prepend(pill); tabBar.classList.add('has-pill');
+function movePill(tab = tabs.find(item => item.getAttribute('aria-selected') === 'true'), slide = false) {
+  const [x, w] = [pill.offsetLeft, pill.offsetWidth];
+  pill.style.left = `${tab.offsetLeft}px`; pill.style.width = `${tab.offsetWidth}px`;
+  if (slide && MOTION && w) pill.animate([{transform: `translateX(${x - tab.offsetLeft}px) scaleX(${w / tab.offsetWidth})`}, {transform: 'none'}], {duration: 360, easing: EASE});
+}
+movePill();
 
 // Illustration for a project without photos: a long recording with the chosen parts marked. The shape is drawn, not measured.
 function waveform() {
@@ -110,10 +131,10 @@ function waveform() {
   const bars = Array.from({length: total}, (_, n) => {
     const quiet = 26 + 22 * Math.abs(Math.sin(n * .37)) + 18 * Math.abs(Math.sin(n * 1.31 + 1));
     const height = Math.round(cutAt(n) ? 96 + 70 * Math.abs(Math.sin(n * .9)) + 26 * Math.abs(Math.sin(n * 2.3)) : quiet);
-    return `<rect class="${cutAt(n) ? 'is-cut' : 'is-rest'}" x="${n * step + 3}" y="${120 - height / 2}" width="6" height="${height}"></rect>`;
+    return `<rect class="${cutAt(n) ? 'is-cut' : 'is-rest'}" style="--n:${n}" x="${n * step + 3}" y="${120 - height / 2}" width="6" height="${height}"></rect>`;
   }).join('');
-  const marks = cuts.map(([from,to]) => { const x = from * step - 6, w = (to - from) * step + 12; return `<rect class="is-box" x="${x}" y="8" width="${w}" height="224"></rect><rect class="is-edge" x="${x}" y="8" width="3" height="224"></rect><rect class="is-edge" x="${x + w - 3}" y="8" width="3" height="224"></rect>`; }).join('');
-  return `<svg class="p-wave" viewBox="0 0 ${total * step} 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${marks}${bars}</svg>`;
+  const marks = cuts.map(([from,to]) => { const x = from * step - 6, w = (to - from) * step + 12; return `<rect class="is-box" style="--n:${to}" x="${x}" y="8" width="${w}" height="224"></rect><rect class="is-edge" style="--n:${from}" x="${x}" y="8" width="3" height="224"></rect><rect class="is-edge" style="--n:${to}" x="${x + w - 3}" y="8" width="3" height="224"></rect>`; }).join('');
+  return `<svg class="p-wave" viewBox="0 0 ${total * step} 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${marks}${bars}<rect class="is-head" x="0" y="0" width="3" height="240"></rect></svg>`;
 }
 
 // Three featured projects, controlled through data/projects.json.
@@ -123,7 +144,7 @@ fill('#featured', featured.map((p, i) => {
   const chosen = p.featurePhotos ? p.featurePhotos.map(name => all.find(photo => photo.name === name)).filter(Boolean) : all.slice(0,2);
   const [name, sub] = heading(p);
   const figures = chosen.map((photo, k) => `<figure class="p-fig">${k ? small(photo) : large(photo)}<figcaption><span class="rv-kotak ${photo.type === 'Photo' ? '' : 'is-rin'}">${esc(photo.type)}</span>${esc(photo.caption)}</figcaption></figure>`).join('');
-  const steps = p.pipeline ? `<div class="p-flow">${waveform()}<ol class="p-pipe" aria-label="Processing workflow">${p.pipeline.map(([step,note]) => `<li><b>${esc(step)}</b><span>${esc(note)}</span></li>`).join('')}</ol></div>` : '';
+  const steps = p.pipeline ? `<div class="p-flow">${waveform()}<ol class="p-pipe" aria-label="Processing workflow">${p.pipeline.map(([step,note], n) => `<li style="--n:${n}"><b>${esc(step)}</b><span>${esc(note)}</span></li>`).join('')}</ol></div>` : '';
   const visual = chosen.length ? `<div class="p-duo ${chosen.length > 1 ? (i % 2 ? 'is-b' : 'is-a') : ''}">${figures}</div>`
     : steps ? `<figure class="p-fig">${steps}<figcaption><span class="rv-kotak is-rin">Diagram</span>${esc(p.pipelineCaption)}</figcaption></figure>` : '';
   return `<article class="p-feature" data-theme="dark">${visual}<div class="p-proj"><div><div class="p-meta">${badge(p.category)}${who(p)}${date(p)}</div><h3>${esc(name)}${sub ? `<span>${esc(sub)}</span>` : ''}</h3></div><div><p>${esc(p.summary)}</p><button type="button" class="p-open" data-detail="${esc(p.id)}" aria-label="Explore project: ${esc(name)}">Explore project${icon('go')}</button></div></div></article>`;
@@ -134,7 +155,7 @@ const others = C.projects.filter(p => !p.featured);
 const COUNT = ['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const since = Math.min(...others.map(p => Number((/\d{4}/.exec(p.date) || [9999])[0])));
 const fromCourses = others.filter(p => p.by === 'course').length;
-$('#archive-note').textContent = `${COUNT[others.length] || others.length} more ${others.length === 1 ? 'project' : 'projects'}${since < 9999 ? ` since ${since}` : ''}${fromCourses ? `, ${(COUNT[fromCourses] || String(fromCourses)).toLowerCase()} of them from university courses` : ''}. My role in the group work is written next to each.`;
+$('#archive-note').textContent = `${COUNT[others.length] || others.length} more ${others.length === 1 ? 'project' : 'projects'}${since < 9999 ? ` since ${since}` : ''}${fromCourses ? `, ${(COUNT[fromCourses] || String(fromCourses)).toLowerCase()} of them final projects for university courses` : ''}. My role in the group work is written next to each.`;
 let category = '';
 const PATTERNS = ['anyam','busur','gelombang','kontur'];
 const searchText = p => [p.title, p.name, p.subtitle, p.category, p.summary, p.byLabel, p.course, p.role, ...(p.tags || []), ...p.paragraphs, ...p.bullets].join(' ').toLowerCase();
@@ -144,10 +165,25 @@ function row(p) {
   const picture = photo ? small(photo) : `<span class="p-thumb rv-kotak ${CATEGORY[p.category] || ''}">${art(PATTERNS[bare % PATTERNS.length])}</span>`;
   return `<article class="p-row p-hit">${picture}<h3><button type="button" data-detail="${esc(p.id)}">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</button></h3><div class="p-by">${who(p)}${p.course ? `<small>${esc(p.course)}</small>` : ''}${p.role ? `<small>${esc(p.role)}</small>` : ''}</div><div class="p-class">${badge(p.category)}${date(p)}</div><span class="p-go">${icon('go')}</span></article>`;
 }
+// Each row is made once and kept, so photos do not reload while filtering.
+const rowNodes = new Map();
+function rowNode(p) {
+  if (!rowNodes.has(p.id)) { const holder = document.createElement('div'); holder.innerHTML = row(p); dropBrokenImages(holder); rowNodes.set(p.id, holder.firstElementChild); }
+  return rowNodes.get(p.id);
+}
 function renderArchive() {
   const term = $('#search').value.trim().toLowerCase(); const active = Boolean(term || category);
   const list = (active ? C.projects : others).filter(p => (!category || p.category === category) && searchText(p).includes(term));
-  fill('#project-list', list.map(row).join(''));
+  const box = $('#project-list'), before = new Map([...box.children].map(node => [node, node.getBoundingClientRect().top]));
+  box.replaceChildren(...list.map(rowNode));
+  // Rows that stay slide to their new place, rows that join fade in.
+  if (MOTION && before.size) [...box.children].forEach((node, i) => {
+    const delay = Math.min(i, 8) * 18;
+    node.getAnimations().forEach(animation => animation.cancel());
+    const shift = before.has(node) ? before.get(node) - node.getBoundingClientRect().top : 0;
+    if (!before.has(node)) node.animate([{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'none'}], {duration: 380, delay, easing: EASE, fill: 'backwards'});
+    else if (shift) node.animate([{transform: `translateY(${shift}px)`}, {transform: 'none'}], {duration: 420, delay, easing: EASE, fill: 'backwards'});
+  });
   $('#result-count').textContent = !active ? '' : list.length ? `${list.length} ${list.length === 1 ? 'project' : 'projects'}` : 'No projects found. Try another keyword or discipline.';
 }
 const categories = [...new Set([...Object.keys(CATEGORY), ...C.projects.map(p => p.category)])].filter(c => C.projects.some(p => p.category === c));
@@ -186,7 +222,7 @@ if (quoteItems.length > 1) {
 fill('#award-list', C.awards.map((a,i) => {
   const photos = photosOf(a);
   const count = photos.length ? `See ${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}` : 'See details';
-  return `<article class="p-aw p-hit ${['is-big rv-lead','is-big is-flip rv-misaki'][i] || ''}">${photos.length ? (i < 2 ? large(photos[0]) : small(photos[0])) : ''}<div class="p-aw-copy">${a.result ? `<strong>${esc(a.result)}</strong>` : ''}<div><h3><button type="button" data-detail="${esc(a.id)}">${esc(a.event || a.title)}</button></h3><small>${esc(a.org)}</small>${who(a)}${a.role ? `<small class="p-role">My role: ${esc(a.role)}</small>` : ''}</div><div class="p-aw-end">${date(a)}<span class="p-open">${count}${icon('go')}</span></div></div></article>`;
+  return `<article class="p-aw p-hit ${['is-big rv-lead','is-big is-flip rv-misaki'][i] || ''}">${photos.length ? (i < 2 ? large(photos[0]) : small(photos[0])) : ''}<div class="p-aw-copy">${a.result ? `<strong aria-label="${esc(a.result)}">${[...a.result].map((c, n) => `<span class="p-c" aria-hidden="true"><span style="--n:${n}">${esc(c)}</span></span>`).join('')}</strong>` : ''}<div><h3><button type="button" data-detail="${esc(a.id)}">${esc(a.event || a.title)}</button></h3><small>${esc(a.org)}</small>${who(a)}${a.role ? `<small class="p-role">My role: ${esc(a.role)}</small>` : ''}</div><div class="p-aw-end">${date(a)}<span class="p-open">${count}${icon('go')}</span></div></div></article>`;
 }).join(''));
 
 fill('#article-list', C.articles.map(a => `<article class="p-art p-hit"><div class="p-art-src">${photosOf(a).slice(0,1).map(small).join('')}${esc(a.publisher)}<small>${esc(a.date || a.kind || 'Feature')}</small></div><h3 lang="id"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a></h3><span class="p-open">Read${icon('out')}</span></article>`).join(''));
@@ -216,14 +252,47 @@ function openDetail(id) {
   dialog.showModal(); dialog.scrollTop = 0;
   document.documentElement.classList.add('p-modal-open');
 }
-document.addEventListener('click', event => { const button = event.target.closest('[data-detail]'); if (button) openDetail(button.dataset.detail); });
-$('#detail-close').onclick = () => dialog.close();
+// Where the browser supports it, the photo on the card grows into the first photo of the window, and shrinks back on closing.
+const MORPH = MOTION && Boolean(document.startViewTransition);
+let openedFrom = null;
+const onScreen = img => { const box = img.getBoundingClientRect(); return box.width > 0 && box.bottom > 60 && box.top < innerHeight; };
+const cardPhoto = button => [...(button.closest('.p-hit, .p-feature')?.querySelectorAll('img') || [])].find(onScreen);
+const soon = (promise, wait) => Promise.race([promise.catch(() => {}), new Promise(done => setTimeout(done, wait))]);
+const nameIt = (element, name) => { if (element) element.style.viewTransitionName = name; };
+function showDetail(button) {
+  const photo = cardPhoto(button); openedFrom = photo || null;
+  if (!MORPH || !photo) { openDetail(button.dataset.detail); return; }
+  nameIt(photo, 'p-photo'); dialog.classList.add('is-morph');
+  const change = document.startViewTransition(async () => {
+    openDetail(button.dataset.detail); nameIt(photo, '');
+    const first = dialog.querySelector('.p-pics img');
+    if (first) { first.loading = 'eager'; await soon(first.decode(), 350); nameIt(first, 'p-photo'); }
+    nameIt(dialog, 'p-window');
+  });
+  change.finished.finally(() => { nameIt(dialog.querySelector('.p-pics img'), ''); nameIt(dialog, ''); dialog.classList.remove('is-morph'); });
+}
+document.addEventListener('click', event => { const button = event.target.closest('[data-detail]'); if (button) showDetail(button); });
+// Closing plays a short exit. Escape, the close button, and a click outside all end up here.
+function closeDetail() {
+  if (!dialog.open || dialog.classList.contains('is-closing')) return;
+  if (!MOTION) { dialog.close(); return; }
+  const first = dialog.querySelector('.p-pics img'), back = openedFrom?.isConnected && onScreen(openedFrom) ? openedFrom : null;
+  if (MORPH && back && first && dialog.scrollTop < 240) {
+    nameIt(first, 'p-photo'); nameIt(dialog, 'p-window');
+    const change = document.startViewTransition(() => { nameIt(first, ''); nameIt(dialog, ''); dialog.close(); nameIt(back, 'p-photo'); });
+    change.finished.finally(() => nameIt(back, ''));
+    return;
+  }
+  dialog.classList.add('is-closing'); setTimeout(() => dialog.close(), 180);
+}
+$('#detail-close').onclick = closeDetail;
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const box = dialog.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeDetail();
 });
-dialog.addEventListener('close', () => document.documentElement.classList.remove('p-modal-open'));
+dialog.addEventListener('close', () => { dialog.classList.remove('is-closing'); document.documentElement.classList.remove('p-modal-open'); });
 
 // Menu on small screens.
 const menu = $('#menu'), mainNav = $('#main-nav');
@@ -245,8 +314,8 @@ function moveLine(link = navLinks.find(item => item.hasAttribute('aria-current')
 }
 navLinks.forEach(link => { link.addEventListener('pointerenter', () => moveLine(link)); link.addEventListener('focus', () => moveLine(link)); link.addEventListener('blur', () => moveLine()); });
 mainNav.addEventListener('pointerleave', () => moveLine());
-addEventListener('resize', () => moveLine());
-document.fonts?.ready.then(() => moveLine());
+addEventListener('resize', () => { moveLine(); movePill(); });
+document.fonts?.ready.then(() => { moveLine(); movePill(); });
 const SECTION = {archive: 'projects', quote: 'projects', socials: 'articles'};
 const observer = new IntersectionObserver(items => items.forEach(item => {
   if (!item.isIntersecting) return;
@@ -263,13 +332,20 @@ addEventListener('scroll', () => {
 }, {passive: true});
 
 // Headings slide up line by line on arrival, panels rise once. Skipped with reduced motion.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (MOTION) {
   const headings = [...document.querySelectorAll('main h2.web-h1, .p-foot h2')];
-  headings.forEach(h => { h.innerHTML = h.innerHTML.split(/<br\s*\/?>/).map(line => `<span class="p-l"><span>${line}</span></span>`).join(' '); });
-  const panels = [...document.querySelectorAll('.p-feature, .p-aw, .p-range section')];
-  panels.forEach(panel => panel.classList.add('p-rise'));
-  const arrive = new IntersectionObserver(items => items.forEach(item => { if (item.isIntersecting) { item.target.classList.remove('is-wait'); arrive.unobserve(item.target); } }), {rootMargin: '0px 0px -8% 0px'});
-  [...headings, ...panels].forEach(element => { if (element.getBoundingClientRect().top > innerHeight) { element.classList.add('is-wait'); arrive.observe(element); } });
+  headings.forEach(h => { h.innerHTML = splitLines(h.innerHTML.split(/<br\s*\/?>/)); });
+  // Each group has its own entrance in style.css. A scene plays once, when enough of it is on the screen.
+  const scene = (selector, bottom) => {
+    const watch = new IntersectionObserver(items => items.filter(item => item.isIntersecting).forEach((item, i) => {
+      item.target.style.setProperty('--i', i); item.target.classList.remove('is-wait'); watch.unobserve(item.target);
+    }), {rootMargin: `0px 0px -${bottom}% 0px`});
+    document.querySelectorAll(selector).forEach(element => { if (element.getBoundingClientRect().top > innerHeight * (1 - bottom / 100)) { element.classList.add('is-wait'); watch.observe(element); } });
+    return watch;
+  };
+  scene('.p-feature, .p-aw', 14); scene('.p-range section, .p-tools tr, .p-row, .p-job, .p-art, .p-soc li, .p-ngl', 8); scene('.p-potret, .p-flow, .p-fig--exp', 26);
+  const arrive = new IntersectionObserver(items => items.forEach(item => { if (item.isIntersecting) { item.target.classList.remove('is-wait'); arrive.unobserve(item.target); } }), {rootMargin: '0px 0px -10% 0px'});
+  headings.forEach(heading => { if (heading.getBoundingClientRect().top > innerHeight * .9) { heading.classList.add('is-wait'); arrive.observe(heading); } });
   // Choosing a section in the menu plays its heading again once the page has arrived there.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]'); const heading = link && link.hash.length > 1 && document.querySelector(`${link.hash} h2.web-h1`);
@@ -278,5 +354,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let done = false; const play = () => { if (!done) { done = true; heading.classList.remove('is-wait'); } };
     addEventListener('scrollend', play, {once: true}); setTimeout(play, 1100);
   });
+  // The opening keeps moving only while it can be seen.
+  const hero = $('#home'), tracks = [...hero.querySelectorAll('.p-line')];
+  new IntersectionObserver(([item]) => { hero.classList.toggle('is-away', !item.isIntersecting); tracks.forEach(track => item.isIntersecting ? track.unpauseAnimations() : track.pauseAnimations()); }).observe(hero);
+  // The robot and the contour lines behind it answer the pointer.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, toX = 0, toY = 0, running = false;
+    const step = () => {
+      x += (toX - x) * .06; y += (toY - y) * .06;
+      running = Math.abs(toX - x) + Math.abs(toY - y) > .05;
+      if (!running) { x = toX; y = toY; }
+      hero.style.setProperty('--mx', x.toFixed(2)); hero.style.setProperty('--my', y.toFixed(2));
+      if (running) requestAnimationFrame(step);
+    };
+    const aim = (nextX, nextY) => { toX = nextX; toY = nextY; if (!running) { running = true; requestAnimationFrame(step); } };
+    hero.addEventListener('pointermove', event => { const box = hero.getBoundingClientRect(); aim(((event.clientX - box.left) / box.width - .5) * -34, ((event.clientY - box.top) / box.height - .5) * -24); });
+    hero.addEventListener('pointerleave', () => aim(0, 0));
+  }
 }
 dropBrokenImages(document);

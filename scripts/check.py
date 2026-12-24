@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate data, built local links, generated JS, and the deployment boundary."""
-import json, subprocess, shutil
+import json, re, shutil, subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -28,7 +28,7 @@ def main():
             target=(page.parent/unquote(url.path)).resolve()
             if not target.is_relative_to(site) or not target.exists():raise ValueError(f'Broken local link: {name} -> {link}')
         if '\u2014' in text:raise ValueError(f'Em dash in {name}')
-        if 'tel:' in text or '081271524551' in text:raise ValueError(f'Telephone number in {name}')
+        if 'tel:' in text or re.search(r'(?:\+62|\b08)\d{8,}',text):raise ValueError(f'Telephone number in {name}')
     cv=site/'assets/documents/arfandiqa-cv.pdf'
     if not cv.exists() or not cv.read_bytes().startswith(b'%PDF-'):raise ValueError('Published CV PDF is missing or invalid')
     for forbidden in ('data','docs','scripts','.github','README.md'):

@@ -21,7 +21,7 @@ Setiap proyek dan penghargaan punya tiga isian supaya jelas siapa yang mengerjak
 - `by`: `team`, `individual`, atau `course`. Isian ini menentukan ikonnya.
 - `byLabel`: tulisan yang tampil, misalnya `MARE VICTOR team`, `Group project`, atau `Individual project`.
 - `role`: peran lo, misalnya `Team Captain`. Wajib diisi kalau `by` adalah `team`; build akan berhenti kalau kosong.
-- `course`: nama mata kuliah. Wajib diisi kalau `by` adalah `course`. Untuk tugas kelompok, tulis `Group course project` di `byLabel` dan peran lo di `role`.
+- `course`: nama mata kuliah. Wajib diisi kalau `by` adalah `course`. Semua proyek mata kuliah di situs ini adalah proyek akhir mata kuliahnya. Untuk yang berkelompok, tulis `Group final course project` di `byLabel` dan peran lo di `role`.
 
 ## Tambah proyek
 

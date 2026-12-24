@@ -50,7 +50,7 @@ button.p-open:hover .rv-ic,.p-hit:hover .p-open .rv-ic{transform:translateX(3px)
 .rv .p-top.is-stuck nav a{color:var(--text-2)}
 .rv .p-top.is-stuck nav a:hover,.rv .p-top.is-stuck nav a[aria-current]{color:var(--text)}
 .p-top.is-stuck .p-nav-line{background:var(--signal)}
-@media (min-width:1081px){.p-top.is-stuck{animation:p-drop 240ms cubic-bezier(.2,.7,.1,1)}}
+@media (min-width:1081px){.p-top.is-stuck{animation:p-drop 420ms cubic-bezier(.2,.8,.2,1)}}
 .p-top.is-stuck nav a:focus-visible{outline-color:var(--focus)}
 
 /* pembuka */
@@ -290,21 +290,147 @@ button.p-open:hover .rv-ic,.p-hit:hover .p-open .rv-ic{transform:translateX(3px)
 .p-ibtn:hover{background:var(--surface-2)}
 .p-close{position:sticky;top:18px;float:right;margin:18px 20px -62px 0;z-index:3}
 
-/* gerak saat berpindah bagian. Kelas is-wait hanya dipasang oleh site.js, jadi tanpa JS semuanya tetap terlihat */
+/* GERAK
+   Kelas is-wait hanya dipasang oleh site.js, jadi tanpa JS semuanya tetap terlihat. Semua gerak mati lewat aturan prefers-reduced-motion di akhir berkas. */
+:root{--gerak:cubic-bezier(.2,.8,.2,1);--gerak-dua:cubic-bezier(.65,0,.15,1)}
 @keyframes p-drop{from{transform:translateY(-100%)}}
 @keyframes p-menu{from{opacity:0;transform:translateY(-10px)}}
-@keyframes p-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes p-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes p-up{from{transform:translateY(112%)}}
+
+/* pembuka: bidang kuning terbuka, garis lintasan digambar, robot masuk dari atas, lalu mengambang */
+@keyframes p-wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes p-draw{from{stroke-dashoffset:1.01}}
+@keyframes p-node{from{opacity:0}}
+@keyframes p-dive{from{transform:translate(150px,-210px) rotate(7deg)}}
+@keyframes p-bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-14px) rotate(-.9deg)}}
+@keyframes p-sway{from{transform:translate(0,0)}to{transform:translate(-26px,20px)}}
+@keyframes p-sink{to{translate:-30px 150px;rotate:-5deg}}
+.p-hero-field{animation:p-wipe 1000ms var(--gerak-dua) backwards}
+.p-hero h1 .p-l>span{animation:p-up 900ms 260ms var(--gerak) backwards;transition:none}
+.p-hero h1 .p-l:nth-child(2)>span{animation-delay:350ms}.p-hero h1 .p-l:nth-child(3)>span{animation-delay:440ms}
+.p-hero-copy p{animation:p-in 700ms 620ms var(--gerak) backwards}
+.p-acts .rv-btn{animation:p-in 700ms 740ms var(--gerak) backwards}.p-acts .rv-btn+.rv-btn{animation-delay:820ms}
+.p-foot .p-acts .rv-btn{animation:none}
+.p-now{animation:p-in 700ms 940ms var(--gerak) backwards}
+.p-line>path{stroke-dasharray:1 1.02;animation:p-draw 2200ms 500ms var(--gerak-dua) backwards}
+.p-line>rect{animation:p-node 160ms 1080ms backwards}.p-line>circle{animation:p-node 160ms 1520ms backwards}
+.p-rover{animation:p-node 300ms 2600ms backwards}
+.p-rov img{animation:p-dive 1500ms 260ms cubic-bezier(.16,1,.3,1) backwards,p-bob 4600ms 1760ms ease-in-out infinite alternate;translate:calc(var(--mx,0) * 1px) calc(var(--my,0) * 1px);will-change:transform}
+.p-hero-field .p-c-kontur{animation:p-sway 16s ease-in-out infinite alternate;translate:calc(var(--mx,0) * -.7px) calc(var(--my,0) * -.7px)}
+.p-hero.is-away .p-rov img,.p-hero.is-away .p-c-kontur{animation-play-state:paused}
+
+/* judul: tiap baris naik dari balik garisnya */
 .p-l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
-.p-l>span{display:block;transition:transform 620ms cubic-bezier(.2,.7,.1,1)}
-.p-l:nth-child(2)>span{transition-delay:80ms}
-.is-wait>.p-l>span{transform:translateY(112%);transition:none}
-.p-rise{transition:opacity 420ms cubic-bezier(.2,.7,.1,1),transform 520ms cubic-bezier(.2,.7,.1,1)}
-.p-rise.is-wait{opacity:0;transform:translateY(28px)}
-.p-head--line::after{transition:width 620ms 120ms cubic-bezier(.2,.7,.1,1)}
-.p-head--line:has(.is-wait)::after{width:0}
-.p-job,.p-row{animation:p-in 240ms cubic-bezier(.2,.7,.1,1)}
-.p-dialog[open]{animation:p-in 240ms cubic-bezier(.2,.7,.1,1)}
-.p-dialog[open]::backdrop{animation:p-in 200ms}
+.p-l>span{display:block;transition:transform 900ms var(--gerak)}
+.p-l:nth-child(2)>span{transition-delay:110ms}
+.is-wait>.p-l>span{transform:translateY(112%) rotate(2.5deg);transform-origin:0 100%;transition:none}
+.p-head--line::after{transform-origin:0 50%;transition:transform 900ms 200ms var(--gerak)}
+.p-head--line:has(.is-wait)::after{transform:scaleX(0);transition:none}
+
+/* tentang */
+.p-potret img{transform-origin:50% 100%;transition:transform 1100ms 160ms var(--gerak)}
+.p-potret-field{clip-path:inset(0);transition:clip-path 900ms var(--gerak-dua)}
+.p-potret.is-wait img{transform:translateX(-60px) scale(.92);transition:none}
+.p-potret.is-wait .p-potret-field{clip-path:inset(0 100% 0 0);transition:none}
+.p-range section{position:relative;border-top-color:transparent;transition:opacity 700ms var(--gerak),transform 800ms var(--gerak);transition-delay:calc(var(--i,0) * 80ms)}
+.p-range section::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line-strong);transform-origin:0 50%;transition:transform 900ms var(--gerak);transition-delay:calc(var(--i,0) * 80ms)}
+.p-range section.is-wait{opacity:0;transform:translateY(36px);transition:none}
+.p-range section.is-wait::before{transform:scaleX(0);transition:none}
+.p-tools tr{transition:opacity 600ms var(--gerak),transform 700ms var(--gerak);transition-delay:calc(var(--i,0) * 70ms)}
+.p-tools tr.is-wait{opacity:0;transform:translateX(-32px);transition:none}
+
+/* pengalaman */
+.p-tabs{position:relative;isolation:isolate}
+.p-pill{position:absolute;z-index:-1;top:0;bottom:0;border-radius:var(--radius-6) var(--radius-6) 0 0;background:var(--active);transform-origin:0 50%}
+.p-tabs button{transition:background-color 120ms,color 240ms}
+.p-tabs.has-pill [aria-selected=true],.p-tabs.has-pill [aria-selected=true]:hover{background:none}
+.p-job{transition:opacity 600ms var(--gerak),transform 700ms var(--gerak);transition-delay:calc(var(--i,0) * 70ms)}
+.p-job.is-wait{opacity:0;transform:translateY(30px);transition:none}
+.p-fig--exp img{transition:clip-path 1000ms var(--gerak-dua),transform 1200ms var(--gerak);clip-path:inset(0 0 0 0 round 10px)}
+.p-fig--exp.is-wait img{clip-path:inset(0 0 100% 0 round 10px);transform:scale(1.08);transition:none}
+
+/* proyek utama: panel naik, foto terbuka satu per satu */
+.p-duo .p-fig{overflow:hidden}
+.p-feature{transition:transform 1000ms var(--gerak),opacity 500ms}
+.p-feature .p-fig img{clip-path:inset(0);transition:clip-path 1100ms var(--gerak-dua),transform 1500ms var(--gerak)}
+.p-feature .p-fig+.p-fig img{transition-delay:180ms}
+.p-proj>div{transition:opacity 700ms 320ms var(--gerak),transform 800ms 320ms var(--gerak)}.p-proj>div+div{transition-delay:420ms}
+.p-feature.is-wait{transform:translateY(80px);opacity:0;transition:none}
+.p-feature.is-wait .p-fig img{clip-path:inset(0 0 100% 0);transform:scale(1.14);transition:none}
+.p-feature.is-wait .p-proj>div{opacity:0;transform:translateY(26px);transition:none}
+/* rekaman panjang dibaca dari kiri, bagian terpilih menyala setelah dilewati, lalu tahap kerjanya menyusul */
+.p-wave rect{transform-box:fill-box;transform-origin:50% 50%}
+.p-wave .is-rest,.p-wave .is-cut{transition:transform 420ms var(--gerak);transition-delay:calc(var(--n) * 17ms)}
+.p-wave .is-box,.p-wave .is-edge{transition:opacity 260ms;transition-delay:calc(var(--n) * 17ms + 120ms)}
+.p-wave .is-head{fill:var(--white);opacity:0}
+.p-flow:not(.is-wait) .is-head{animation:p-head 2040ms linear}
+@keyframes p-head{0%{transform:translateX(0);opacity:1}96%{opacity:1}100%{transform:translateX(1440px);opacity:0}}
+.p-flow.is-wait .is-rest,.p-flow.is-wait .is-cut{transform:scaleY(.04);transition:none}
+.p-flow.is-wait .is-box,.p-flow.is-wait .is-edge{opacity:0;transition:none}
+.p-pipe li::before{transform-origin:0 0;transition:transform 420ms var(--gerak-dua);transition-delay:calc(var(--n) * 260ms + 900ms)}
+.p-pipe li::after{transition:transform 360ms var(--gerak);transition-delay:calc(var(--n) * 260ms + 760ms)}
+.p-pipe b,.p-pipe span{transition:opacity 420ms,transform 520ms var(--gerak);transition-delay:calc(var(--n) * 260ms + 800ms)}
+.p-flow.is-wait .p-pipe li::before{transform:scaleX(0);transition:none}
+.p-flow.is-wait .p-pipe li::after{transform:scale(0) rotate(45deg);transition:none}
+.p-flow.is-wait .p-pipe b,.p-flow.is-wait .p-pipe span{opacity:0;transform:translateX(-12px);transition:none}
+
+/* arsip, artikel, dan sosial: baris menyusul satu per satu, foto sedikit membesar saat disorot */
+.p-row,.p-art,.p-soc li,.p-ngl{transition:opacity 560ms var(--gerak),transform 700ms var(--gerak),background-color 160ms;transition-delay:calc(var(--i,0) * 60ms),calc(var(--i,0) * 60ms),0ms}
+.p-row.is-wait,.p-art.is-wait,.p-soc li.is-wait{opacity:0;transform:translateY(34px);transition:none}
+.p-ngl.is-wait{opacity:0;transform:translateX(50px);transition:none}
+.p-row img,.p-art-src img{transition:scale 420ms var(--gerak)}
+.p-row:hover img,.p-art:hover img{scale:1.05}
+.p-row h3,.p-art h3{transition:translate 320ms var(--gerak)}
+.p-row:hover h3,.p-art:hover h3{translate:6px 0}
+.p-soc li a{transition:background-color 160ms,padding 0ms}
+.p-soc li a>*{transition:translate 320ms var(--gerak)}
+.p-soc li a:hover .rv-ic{translate:3px -3px}
+.p-art .p-open .rv-ic{transition:translate 200ms var(--gerak)}
+.p-art.p-hit:hover .p-open .rv-ic{transform:none;translate:3px -3px}
+.p-open .rv-ic,.p-go .rv-ic{transition:transform 240ms var(--gerak)}
+button.p-open:hover .rv-ic,.p-hit:hover .p-open .rv-ic,.p-row:hover .p-go .rv-ic{transform:translateX(6px)}
+
+/* penghargaan: foto terbuka dari sisinya, hasilnya muncul huruf demi huruf */
+.p-aw{transition:opacity 600ms,transform 900ms var(--gerak);transition-delay:calc(var(--i,0) * 90ms)}
+.p-aw>img{clip-path:inset(0 0 0 0 round 10px);transition:clip-path 1100ms var(--gerak-dua),transform 1400ms var(--gerak),scale 500ms var(--gerak);transition-delay:calc(var(--i,0) * 90ms),calc(var(--i,0) * 90ms),0ms}
+.p-aw.is-big>img{clip-path:inset(0)}
+.p-aw.p-hit:hover>img{scale:1.025}
+.p-aw.is-wait{opacity:0;transform:translateY(50px);transition:none}
+.p-aw.is-wait>img{clip-path:inset(0 100% 0 0 round 10px);transform:scale(1.1);transition:none}
+.p-aw.is-big.is-wait>img{clip-path:inset(0 100% 0 0)}.p-aw.is-flip.is-wait>img{clip-path:inset(0 0 0 100%)}
+.p-c{display:inline-block;overflow:hidden;padding:.06em 0 .12em;margin:-.06em 0 -.12em;vertical-align:top}
+.p-c>span{display:inline-block;white-space:pre;transition:transform 800ms var(--gerak);transition-delay:calc(var(--n) * 45ms + 260ms)}
+.p-aw.is-wait .p-c>span{transform:translateY(120%);transition:none}
+
+/* jendela rincian: foto kartu tumbuh jadi foto pertamanya kalau browser mendukung */
+@keyframes p-open{from{opacity:0;transform:translateY(36px) scale(.985)}}
+@keyframes p-shut{to{opacity:0;transform:translateY(20px)}}
+@keyframes p-fade{from{opacity:0}}
+.p-dialog[open]{animation:p-open 420ms var(--gerak)}
+.p-dialog[open]::backdrop{animation:p-fade 300ms}
+.p-dialog.is-closing{animation:p-shut 180ms ease-in forwards}
+.p-dialog.is-closing::backdrop{opacity:0;transition:opacity 180ms}
+.p-dialog.is-morph,.p-dialog.is-morph::backdrop{animation:none}
+.p-dialog[open]:not(.is-morph) .p-dialog-copy>*{animation:p-in 520ms calc(var(--k,0) * 40ms + 80ms) var(--gerak) backwards}
+.p-dialog-copy>:nth-child(2){--k:1}.p-dialog-copy>:nth-child(3){--k:2}.p-dialog-copy>:nth-child(4){--k:3}.p-dialog-copy>:nth-child(n+5){--k:4}
+.p-pics a{overflow:hidden;border-radius:var(--radius-6)}.p-pics img{transition:scale 500ms var(--gerak)}.p-pics a:hover img{scale:1.04}
+::view-transition-group(p-photo),::view-transition-group(p-window){animation-duration:520ms;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(p-photo),::view-transition-new(p-photo){height:100%;width:100%;object-fit:cover;animation-duration:300ms}
+::view-transition-group(p-photo){z-index:2}
+::view-transition-old(p-window):only-child{animation:220ms ease-in both p-shut}
+::view-transition-new(p-window):only-child{animation:480ms cubic-bezier(.2,.8,.2,1) both p-open}
+::view-transition-old(root),::view-transition-new(root){animation-duration:320ms}
+
+/* menggulir: robot tenggelam saat pembuka ditinggalkan, corak latar bergeser lebih pelan dari isinya */
+@supports (animation-timeline:view()){
+.p-rov{animation:p-sink linear both;animation-timeline:scroll(root);animation-range:0 900px}
+.p-sec{view-timeline-name:--bagian}
+.p-sec>.rv-art:not(.p-c-arsir){animation:p-drift linear both;animation-timeline:--bagian}
+.p-sec>.p-c-raster,.p-sec>.p-c-silang,.p-sec>.p-c-ombak{animation-name:p-drift-bawah}
+@keyframes p-drift{from{translate:0 110px}to{translate:0 -110px}}
+@keyframes p-drift-bawah{from{translate:0 130px}to{translate:0 0}}
+}
 
 /* layar laptop kecil */
 @media (max-width:1279px){
@@ -404,6 +530,8 @@ body{--pad:clamp(20px,5vw,56px)}
 
 /* HP */
 @media (max-width:700px){
+.p-flow.is-wait .p-pipe li::before{transform:scaleY(0)}
+.p-feature.is-wait{transform:translateY(50px)}
 .p-sec{padding-top:72px;padding-bottom:72px}
 .web-h1{font-size:34px}
 .p-head{gap:12px;padding-bottom:24px}
@@ -492,5 +620,5 @@ body{--pad:clamp(20px,5vw,56px)}
 .p-close{top:12px;margin:12px 12px -56px 0}
 }
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv *,.p-dialog::backdrop{animation:none!important}.p-w>span,.p-q.is-out .p-w>span{transform:none}.p-q.is-out{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv *,.p-dialog::backdrop{animation:none!important}.p-w>span,.p-q.is-out .p-w>span{transform:none}.p-q.is-out{visibility:hidden}.p-rover{display:none}.p-row:hover h3,.p-art:hover h3,.p-row:hover img,.p-art:hover img,.p-aw.p-hit:hover>img,.p-pics a:hover img,.p-soc li a:hover .rv-ic,.p-art.p-hit:hover .p-open .rv-ic{translate:none;scale:none}}
 @media print{.p-top,.p-filter,.p-quote{display:none}}
