@@ -20,7 +20,7 @@
   {
     "id": "freelance",
     "title": "Freelance Robotics Instructor",
-    "org": "SMA Amanatul Ummah Pacet & SD Bumi Sholawat Sidoarjo",
+    "org": "MBI Amanatul Ummah Pacet & SD Bumi Sholawat Sidoarjo",
     "date": "10/2023 - 05/2024",
     "summary": "Taught robotics, electronics, and Arduino programming to elementary and secondary students. Guided line follower robot design, assembly, and programming. Mentored competition teams and collaborated with teachers to evaluate technical progress and practical skills.",
     "paragraphs": [],
@@ -30,7 +30,7 @@
       "Prepared and mentored student teams for robotics competitions.",
       "Collaborated with teachers to evaluate students’ technical progress and practical robotics skills."
     ],
-    "location": "Surabaya",
+    "location": "East Java",
     "photoFolder": "assets/photos/work/freelance-robotics-instructor"
   }
 ]

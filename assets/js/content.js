@@ -361,7 +361,7 @@ window.CONTENT = {
       "category": "Underwater robotics",
       "summary": "An AUV developed for the Indonesian Underwater Robot Contest 2024.",
       "paragraphs": [
-        "The MARE VICTOR team developed an Autonomous Underwater Vehicle for the 2024 Indonesian Underwater Robot Contest (KRBAI). Served as Team Captain and Programmer, coordinating multidisciplinary development and competition preparation. Contributed to AI-based underwater object detection, including annotation and training of more than 5,000 underwater images, programming, and system integration. MARE VICTOR advanced to the national stage and achieved 9th place nationally at KRBAI 2024."
+        "The MARE VICTOR team developed an Autonomous Underwater Vehicle using ROS 1 for the 2024 Indonesian Underwater Robot Contest (KRBAI). Served as Team Captain and Programmer, coordinating multidisciplinary development and competition preparation. Contributed to AI-based underwater object detection, including annotation and training of more than 5,000 underwater images, programming, and system integration. MARE VICTOR advanced to the national stage and achieved 9th place nationally at KRBAI 2024."
       ],
       "bullets": [],
       "photoFolder": "assets/photos/projects/marvic-2-0",
@@ -505,7 +505,7 @@ window.CONTENT = {
     {
       "id": "freelance",
       "title": "Freelance Robotics Instructor",
-      "org": "SMA Amanatul Ummah Pacet & SD Bumi Sholawat Sidoarjo",
+      "org": "MBI Amanatul Ummah Pacet & SD Bumi Sholawat Sidoarjo",
       "date": "10/2023 - 05/2024",
       "summary": "Taught robotics, electronics, and Arduino programming to elementary and secondary students. Guided line follower robot design, assembly, and programming. Mentored competition teams and collaborated with teachers to evaluate technical progress and practical skills.",
       "paragraphs": [],
@@ -515,7 +515,7 @@ window.CONTENT = {
         "Prepared and mentored student teams for robotics competitions.",
         "Collaborated with teachers to evaluate students’ technical progress and practical robotics skills."
       ],
-      "location": "Surabaya",
+      "location": "East Java",
       "photoFolder": "assets/photos/work/freelance-robotics-instructor",
       "photos": []
     }
@@ -526,10 +526,10 @@ window.CONTENT = {
       "title": "Underwater Robotics Engineer Intern",
       "org": "CV. ROV INDONESIA (SUROVOTIC)",
       "date": "07/2025 - Present",
-      "summary": "Independently developed two underwater robotics systems across mechanical design, electrical integration, embedded programming, integration, and testing. Built a 3-DoF mini ROV with BLDC thrusters, a 4-in-1 ESC, and Arduino Nano. Currently developing a ROS 2-based underwater ROV integrating optical flow sensor, depth sensor, and IMU for two-dimensional mapping as part of undergraduate thesis.",
+      "summary": "Work independently on two underwater robotics systems: a completed 3-DoF mini ROV and a thesis ROV still in progress. The work covers mechanical design, electrical integration, embedded programming, integration, and testing. Built the mini ROV with BLDC thrusters, a 4-in-1 ESC, and Arduino Nano. Currently developing a ROS 2-based underwater ROV integrating optical flow sensor, depth sensor, and IMU for two-dimensional mapping as part of undergraduate thesis.",
       "paragraphs": [],
       "bullets": [
-        "Independently developed two underwater robotics systems, covering mechanical design, electrical integration, embedded programming, system integration, and testing.",
+        "Work independently on two underwater robotics systems: a completed 3-DoF mini ROV and a thesis ROV still in progress. The work covers mechanical design, electrical integration, embedded programming, system integration, and testing.",
         "Designed and built a 3-DoF mini ROV using BLDC thrusters, a 4-in-1 ESC, and an Arduino Nano-based control system.",
         "Currently developing a ROS 2-based underwater ROV integrating Raspberry Pi 5, Pixhawk, PMW3901 optical flow sensor, IMU, and pressure-based depth sensing for implementing sensor integration and two-dimensional mapping as part of undergraduate thesis."
       ],
